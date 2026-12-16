@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.snapshots/
+kinetix-revenue.zip
+scratch_*.py
+.DS_Store
+Thumbs.db

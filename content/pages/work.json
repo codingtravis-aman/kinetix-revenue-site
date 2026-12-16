@@ -1,0 +1,76 @@
+{
+  "title": "Our Work & Analytics",
+  "hero_eyebrow": "REVENUE ARCHITECTURES & ANALYTICS BLUEPRINTS",
+  "hero_h1": "How we engineer<br/><span>predictable</span> bookings.",
+  "hero_subtext": "We combine full-funnel paid acquisition, server-side attribution, AI search visibility (GEO), and 5-second WhatsApp SDR agents—backed by live marketing analytics so every rupee and dollar is traced to real revenue.",
+  "primary_cta_text": "Book Free 15-Min Audit ↗",
+  "primary_cta_url": "https://wa.me/919560567598",
+  "secondary_cta_text": "Explore 5 Architectures",
+  "secondary_cta_url": "#architectures",
+  "metrics": [
+    {
+      "value": "~100 Enquiries",
+      "label": "Monthly Inbound Leads"
+    },
+    {
+      "value": "15%",
+      "label": "Booking Rate"
+    },
+    {
+      "value": "15 Booked",
+      "label": "Appointments Confirmed"
+    },
+    {
+      "value": "$200",
+      "label": "Cost Per Booking"
+    },
+    {
+      "value": "~100 Enquiries",
+      "label": "Same Ad Spend & Volume"
+    },
+    {
+      "value": "25%",
+      "label": "Modeled Booking Rate"
+    },
+    {
+      "value": "25 Booked",
+      "label": "Appointments (+67%)"
+    },
+    {
+      "value": "$120",
+      "label": "Cost Per Booking (-40%)"
+    }
+  ],
+  "cards": [
+    {
+      "title": "Healthcare & Aesthetic Clinics (Dental, Dermatology, Hair Restoration)",
+      "cta_url": "../services/ai-automation.html",
+      "image": "assets/images/new/AI-Powered Dental Appointment Confirmation.png",
+      "image_alt": "Healthcare and Aesthetic Clinics 24/7 WhatsApp AI receptionist and booking confirmation visual"
+    },
+    {
+      "title": "Real Estate Developers & Luxury Brokers",
+      "cta_url": "../services/performance-marketing.html",
+      "image": "assets/images/new/Luxury Real Estate Analytics Dashboard.png",
+      "image_alt": "Real Estate Developers and Luxury Brokers offline site-visit attribution analytics dashboard"
+    },
+    {
+      "title": "Education Institutions & B2B Tech / Services",
+      "cta_url": "../ai-excellence.html",
+      "image": "assets/images/new/Gemini_Generated_Image_7s83q97s83q97s83.png",
+      "image_alt": "Education Institutions and B2B Tech CRM-synced AI advisor and demo funnel visual"
+    },
+    {
+      "title": "Next-Gen Search (SEO + AEO + GEO + AIO + SXO)",
+      "cta_url": "../services/next-gen-search.html",
+      "image": "assets/images/new/Golden AI Search Dashboard.png",
+      "image_alt": "Next-Gen Search GEO AEO SEO AIO and SXO golden AI citation tracking dashboard"
+    },
+    {
+      "title": "Server-Side Attribution & Live Profit Dashboards",
+      "cta_url": "../services/analytics-tracking.html",
+      "image": "assets/images/new/Secure Gold Data Analytics Pipeline.png",
+      "image_alt": "Server-Side Attribution sGTM Meta CAPI deduplication and Looker Studio profit pipeline"
+    }
+  ]
+}

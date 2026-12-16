@@ -1,0 +1,40 @@
+name: Sync CMS Content to Static HTML
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "content/pages/*.json"
+      - "scripts/sync_page_content.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run CMS content sync
+        run: python scripts/sync_page_content.py
+
+      - name: Commit updated HTML pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git add index.html about.html ai-website-audit.html contact.html work/index.html services/*.html
+            git commit -m "chore(cms): sync page content from admin JSON"
+            git push
+          else
+            echo "No HTML changes to commit."
+          fi

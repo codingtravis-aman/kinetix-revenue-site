@@ -1,0 +1,37 @@
+# Kinetix Revenue
+
+> Kinetix Revenue is a 5-System Revenue & AI Growth Agency that engineers Next-Gen Search (GEO, AEO & SEO), Paid Ads, Server-Side Tracking, AI WhatsApp Agents, and High-Speed Booking Funnels for five high-value service verticals.
+
+- Website: https://kinetixrevenue.com/
+- WhatsApp / Phone: +91 9560567598 (https://wa.me/919560567598)
+- Email: reachout.kinetix@gmail.com
+- Client Rating: 5.0 / 5.0 across 105 verified client reviews
+- Delivery Model: 100% client-owned ad accounts, analytics containers, code, and n8n workflows
+
+## Core Revenue Systems
+
+- [1. Next-Gen Search (GEO, AEO & SEO)](https://kinetixrevenue.com/services/next-gen-search.html): 5-system search stack combining Technical & Local SEO, Answer Engine Optimisation (AEO), Generative Engine Optimisation (GEO), Google AI Overview Capture (AIO), and Search Experience Optimisation (SXO) so buyers find and cite your business across Google, Maps, ChatGPT, and Perplexity.
+- [2. Performance Marketing (Paid Ads)](https://kinetixrevenue.com/services/performance-marketing.html): Omnichannel paid acquisition across Google, Meta, YouTube, LinkedIn, TikTok, Bing, and ChatGPT Ads engineered around verified booked appointments rather than vanity clicks.
+- [3. Analytics & Server-Side Tracking Setup](https://kinetixrevenue.com/services/analytics-tracking.html): GA4 revenue event taxonomy, Server-Side GTM (sGTM) on a custom subdomain, Meta CAPI deduplication, Offline CRM Conversion Sync (OCI), and Live Looker Studio Profit Dashboards.
+- [4. AI Automation & WhatsApp Agents](https://kinetixrevenue.com/services/ai-automation.html): Sub-5-second 24/7 AI replies, automated budget and urgency qualification, live Google Calendar booking, CRM transcript sync, and no-show recovery built on self-owned n8n workflows.
+- [5. Web & Funnel Development](https://kinetixrevenue.com/services/web-funnel-development.html): Fast mobile-first ad landing pages, multi-step booking funnels, and AI-ready business websites built with semantic HTML, Schema.org JSON-LD, and server-side tracking hooks.
+- [The Kinetix Growth Engine](https://kinetixrevenue.com/index.html#growth-architecture): Flagship all-in-one deployment unifying all five core revenue systems into a single attributed click-to-booking pipeline.
+
+## 5 Target Verticals
+
+- [Healthcare & Aesthetic Clinics](https://kinetixrevenue.com/work/index.html#healthcare): Dental, dermatology, and hair restoration clinics—privacy-safe Meta CAPI + Google Search + 24/7 sub-5s WhatsApp AI receptionist for after-hours consultation booking.
+- [Education & Admissions](https://kinetixrevenue.com/work/index.html#education): Schools, universities, and training academies—hyper-local radius campaigns, virtual tour funnels, and 24/7 AI admissions advisors for fee/curriculum Q&A and campus visit scheduling.
+- [Real Estate](https://kinetixrevenue.com/work/index.html#real-estate): Property developers and luxury brokerages—buyer-intent Meta & Google acquisition, AI budget/timeline qualification, and offline site-visit attribution (OCI).
+- [Home Improvement & Contractors](https://kinetixrevenue.com/work/index.html#home-improvement): Roofing, remodeling, solar, and specialty contractors—local SEO/AEO map-pack dominance, quote funnels, call/CRM tracking, and instant estimate booking.
+- [B2B Tech & Professional Services](https://kinetixrevenue.com/work/index.html#b2b-tech): SaaS, consulting, and B2B service firms—LinkedIn & Google Search acquisition, ChatGPT/Perplexity authority citations, Looker Studio pipeline attribution, and automated demo scheduling.
+
+## Playbooks, Methodology & Diagnostics
+
+- [Our Work & Industry Blueprints](https://kinetixrevenue.com/work/index.html): Closed-loop telemetry stages, vertical architectures, and modeled unit economics comparing legacy browser-pixel follow-up vs. sub-5s AI SDR + CAPI + OCI.
+- [Book Free 15-Min Strategy & AI Audit](https://kinetixrevenue.com/ai-website-audit.html): 15-minute diagnostic benchmarking search visibility, tracking signal loss, WhatsApp speed-to-lead, and mobile funnel bottlenecks.
+- [The Kinetix Method](https://kinetixrevenue.com/about.html): How Kinetix Revenue eliminates agency silos with unified attribution, 100% client asset ownership, and 24/7 AI qualification.
+- [AI Revenue Ops](https://kinetixrevenue.com/ai-excellence.html): How Kinetix Revenue deploys n8n automation, LLM entity authority, and human-in-the-loop QA across client growth engines.
+- [Answer Engine Optimisation (AEO) & GEO Guide](https://kinetixrevenue.com/guide/aeo-guide.html): Complete 7-pillar framework and 30-point checklist for winning citations in ChatGPT, Perplexity, Gemini, and Google AI Overviews.
+- [The Technical SEO Checklist for AI Search Revenue](https://kinetixrevenue.com/blog/technical-seo-checklist.html): 9-point technical checklist covering Google/Bing indexation, AI crawler access, HTML rendering, sitemaps, and agentic readiness.
+- [Revenue Insights & Playbooks](https://kinetixrevenue.com/blog/index.html): Tactical articles on GEO, Paid Ads, Server-Side GTM, WhatsApp AI, and conversion funnels.
+- [Contact Kinetix Revenue](https://kinetixrevenue.com/contact.html): Direct WhatsApp (+91 9560567598) and email (reachout.kinetix@gmail.com) channels.

@@ -1,0 +1,40 @@
+# Kinetix Revenue — robots.txt
+# Search engines and AI answer engines are explicitly permitted to crawl and index public pages.
+
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /assets/downloaded/wp-includes/
+
+Sitemap: https://kinetixrevenue.com/sitemap.xml

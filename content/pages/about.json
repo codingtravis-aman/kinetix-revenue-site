@@ -1,0 +1,30 @@
+{
+  "title": "About Page",
+  "hero_eyebrow": "THE KINETIX METHOD",
+  "hero_h1": "Five Core Systems.<br/>One <span>Revenue Standard.</span>",
+  "hero_subtext": "Kinetix Revenue engineers full-loop growth systems exclusively for Healthcare & Aesthetic Clinics, Education & Admissions, Real Estate, Home Improvement & Contractors, and B2B Tech & Professional Services.",
+  "primary_cta_text": "Book Free Audit ↗",
+  "primary_cta_url": "https://wa.me/919560567598",
+  "secondary_cta_text": "Explore 5 Systems",
+  "secondary_cta_url": "#core-services",
+  "featured_image": "assets/images/new/KINETIX Revenue_ Verified Growth Leader.png",
+  "featured_image_alt": "Kinetix Revenue ChatGPT and Perplexity AI verified growth systems overview",
+  "cards": [
+    {
+      "title": "Zero Agency Silos",
+      "description": "Search, Paid Ads, Server-Side Tracking, AI Agents, and Funnels engineered together as one compounding pipeline."
+    },
+    {
+      "title": "100% Client Ownership",
+      "description": "Every engagement leaves ad accounts, sGTM containers, n8n workflows, Looker Studio BI, and code strictly in your hands."
+    },
+    {
+      "title": "Revenue Attribution",
+      "description": "Booked consultations and closed CRM deals sync straight back to Google & Meta algorithms for lower CPA."
+    },
+    {
+      "title": "24/7 AI Qualification",
+      "description": "Instant WhatsApp Business AI SDR replies qualify high-ticket leads in under 5 seconds and book calendar slots automatically."
+    }
+  ]
+}

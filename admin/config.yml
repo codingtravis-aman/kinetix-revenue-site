@@ -1,0 +1,212 @@
+backend:
+  name: github
+  repo: codingtravis-aman/kinetix-revenue-site
+  branch: main
+
+# Enable local editing with: npx decap-server
+local_backend: true
+
+media_folder: "assets/images/new"
+public_folder: "/assets/images/new"
+
+collections:
+  - name: "pages"
+    label: "Site Pages"
+    description: "Edit hero copy, CTAs, key metrics/cards, and featured images across all key site pages."
+    delete: false
+    files:
+      - name: "home"
+        label: "Home Page (index.html)"
+        file: "content/pages/home.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string", default: "Home Page" }
+          - { label: "Hero H1", name: "hero_h1", widget: "string", hint: "Supports inline <br> and <span> tags for accent styling." }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
+          - { label: "Primary CTA Text", name: "primary_cta_text", widget: "string" }
+          - { label: "Primary CTA URL", name: "primary_cta_url", widget: "string" }
+          - { label: "Secondary CTA Text", name: "secondary_cta_text", widget: "string", required: false }
+          - { label: "Secondary CTA URL", name: "secondary_cta_url", widget: "string", required: false }
+          - label: "Revenue System Cards"
+            name: "cards"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Card Title", name: "title", widget: "string" }
+              - { label: "Card Link URL", name: "cta_url", widget: "string" }
+              - { label: "Card Poster Image", name: "poster", widget: "image", media_folder: "/assets/images/new", public_folder: "/assets/images/new" }
+
+      - name: "work"
+        label: "Our Work & Analytics (work/index.html)"
+        file: "content/pages/work.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string", default: "Our Work & Analytics" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero H1", name: "hero_h1", widget: "string" }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
+          - { label: "Primary CTA Text", name: "primary_cta_text", widget: "string" }
+          - { label: "Primary CTA URL", name: "primary_cta_url", widget: "string" }
+          - { label: "Secondary CTA Text", name: "secondary_cta_text", widget: "string", required: false }
+          - { label: "Secondary CTA URL", name: "secondary_cta_url", widget: "string", required: false }
+          - label: "Benchmark Metrics"
+            name: "metrics"
+            widget: "list"
+            summary: "{{fields.value}} — {{fields.label}}"
+            fields:
+              - { label: "Metric Value", name: "value", widget: "string" }
+              - { label: "Metric Label", name: "label", widget: "string" }
+          - label: "Architecture Cards"
+            name: "cards"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Architecture Title", name: "title", widget: "string" }
+              - { label: "Architecture Link URL", name: "cta_url", widget: "string" }
+              - { label: "Featured Image", name: "image", widget: "image", media_folder: "/assets/images/new", public_folder: "/assets/images/new" }
+              - { label: "Image Alt Text", name: "image_alt", widget: "string" }
+
+      - name: "about"
+        label: "About Page (about.html)"
+        file: "content/pages/about.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string", default: "About Page" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero H1", name: "hero_h1", widget: "string" }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
+          - { label: "Primary CTA Text", name: "primary_cta_text", widget: "string" }
+          - { label: "Primary CTA URL", name: "primary_cta_url", widget: "string" }
+          - { label: "Secondary CTA Text", name: "secondary_cta_text", widget: "string", required: false }
+          - { label: "Secondary CTA URL", name: "secondary_cta_url", widget: "string", required: false }
+          - { label: "Featured Image", name: "featured_image", widget: "image", media_folder: "/assets/images/new", public_folder: "/assets/images/new" }
+          - { label: "Featured Image Alt Text", name: "featured_image_alt", widget: "string" }
+          - label: "Core Pillar Cards"
+            name: "cards"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Pillar Title", name: "title", widget: "string" }
+              - { label: "Pillar Description", name: "description", widget: "text" }
+
+      - name: "ai-website-audit"
+        label: "AI Website Audit (ai-website-audit.html)"
+        file: "content/pages/ai-website-audit.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string", default: "AI Website Audit" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero H1", name: "hero_h1", widget: "string" }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
+          - { label: "Primary CTA Button Text", name: "primary_cta_text", widget: "string" }
+          - label: "Audit Step Cards"
+            name: "cards"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Step Title", name: "title", widget: "string" }
+              - { label: "Step Description", name: "description", widget: "text" }
+
+      - name: "contact"
+        label: "Contact Page (contact.html)"
+        file: "content/pages/contact.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string", default: "Contact Page" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero H1", name: "hero_h1", widget: "string" }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
+          - { label: "Primary CTA Text", name: "primary_cta_text", widget: "string" }
+          - { label: "Primary CTA URL", name: "primary_cta_url", widget: "string" }
+
+      - name: "service-performance-marketing"
+        label: "Service: Performance Marketing"
+        file: "content/pages/service-performance-marketing.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero H1", name: "hero_h1", widget: "string" }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
+          - { label: "Primary CTA Text", name: "primary_cta_text", widget: "string" }
+          - { label: "Primary CTA URL", name: "primary_cta_url", widget: "string" }
+          - { label: "Secondary CTA Text", name: "secondary_cta_text", widget: "string", required: false }
+          - { label: "Secondary CTA URL", name: "secondary_cta_url", widget: "string", required: false }
+          - { label: "Featured Image", name: "featured_image", widget: "image", media_folder: "/assets/images/new", public_folder: "/assets/images/new" }
+          - { label: "Featured Image Alt Text", name: "featured_image_alt", widget: "string" }
+          - { label: "Bottom CTA Text", name: "bottom_cta_text", widget: "string", required: false }
+          - { label: "Bottom CTA URL", name: "bottom_cta_url", widget: "string", required: false }
+
+      - name: "service-analytics-tracking"
+        label: "Service: Analytics & Tracking"
+        file: "content/pages/service-analytics-tracking.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero H1", name: "hero_h1", widget: "string" }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
+          - { label: "Primary CTA Text", name: "primary_cta_text", widget: "string" }
+          - { label: "Primary CTA URL", name: "primary_cta_url", widget: "string" }
+          - { label: "Secondary CTA Text", name: "secondary_cta_text", widget: "string", required: false }
+          - { label: "Secondary CTA URL", name: "secondary_cta_url", widget: "string", required: false }
+          - { label: "Featured Image", name: "featured_image", widget: "image", media_folder: "/assets/images/new", public_folder: "/assets/images/new" }
+          - { label: "Featured Image Alt Text", name: "featured_image_alt", widget: "string" }
+          - { label: "Bottom CTA Text", name: "bottom_cta_text", widget: "string", required: false }
+          - { label: "Bottom CTA URL", name: "bottom_cta_url", widget: "string", required: false }
+
+      - name: "service-next-gen-search"
+        label: "Service: Next-Gen Search"
+        file: "content/pages/service-next-gen-search.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero H1", name: "hero_h1", widget: "string" }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
+          - { label: "Primary CTA Text", name: "primary_cta_text", widget: "string" }
+          - { label: "Primary CTA URL", name: "primary_cta_url", widget: "string" }
+          - { label: "Secondary CTA Text", name: "secondary_cta_text", widget: "string", required: false }
+          - { label: "Secondary CTA URL", name: "secondary_cta_url", widget: "string", required: false }
+          - { label: "Featured Image", name: "featured_image", widget: "image", media_folder: "/assets/images/new", public_folder: "/assets/images/new" }
+          - { label: "Featured Image Alt Text", name: "featured_image_alt", widget: "string" }
+          - { label: "Bottom CTA Text", name: "bottom_cta_text", widget: "string", required: false }
+          - { label: "Bottom CTA URL", name: "bottom_cta_url", widget: "string", required: false }
+
+      - name: "service-ai-automation"
+        label: "Service: AI Automation"
+        file: "content/pages/service-ai-automation.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero H1", name: "hero_h1", widget: "string" }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
+          - { label: "Primary CTA Text", name: "primary_cta_text", widget: "string" }
+          - { label: "Primary CTA URL", name: "primary_cta_url", widget: "string" }
+          - { label: "Secondary CTA Text", name: "secondary_cta_text", widget: "string", required: false }
+          - { label: "Secondary CTA URL", name: "secondary_cta_url", widget: "string", required: false }
+          - { label: "Featured Image", name: "featured_image", widget: "image", media_folder: "/assets/images/new", public_folder: "/assets/images/new" }
+          - { label: "Featured Image Alt Text", name: "featured_image_alt", widget: "string" }
+          - { label: "Bottom CTA Text", name: "bottom_cta_text", widget: "string", required: false }
+          - { label: "Bottom CTA URL", name: "bottom_cta_url", widget: "string", required: false }
+
+      - name: "service-web-funnel-development"
+        label: "Service: Web & Funnel Development"
+        file: "content/pages/service-web-funnel-development.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero H1", name: "hero_h1", widget: "string" }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
+          - { label: "Primary CTA Text", name: "primary_cta_text", widget: "string" }
+          - { label: "Primary CTA URL", name: "primary_cta_url", widget: "string" }
+          - { label: "Secondary CTA Text", name: "secondary_cta_text", widget: "string", required: false }
+          - { label: "Secondary CTA URL", name: "secondary_cta_url", widget: "string", required: false }
+          - { label: "Featured Image", name: "featured_image", widget: "image", media_folder: "/assets/images/new", public_folder: "/assets/images/new" }
+          - { label: "Featured Image Alt Text", name: "featured_image_alt", widget: "string" }
+          - { label: "Bottom CTA Text", name: "bottom_cta_text", widget: "string", required: false }
+          - { label: "Bottom CTA URL", name: "bottom_cta_url", widget: "string", required: false }
+
+  - name: "blog"
+    label: "Blog Posts"
+    folder: "content/blog"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Featured Image", name: "featured_image", widget: "image", required: false }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
