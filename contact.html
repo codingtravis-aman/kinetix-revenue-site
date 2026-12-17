@@ -148,25 +148,263 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
     </div>
   </div>
 
-  <div class="block bg-white kx-contact-section">
+  <style id="kx-contact-page-styles">
+    .kx-contact-section-dark {
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(28, 133, 78, 0.22), transparent 72%),
+        #050a06 !important;
+      color: #f4f7f5 !important;
+      padding: 4rem 0 5.5rem !important;
+    }
+    .kx-contact-panel {
+      background: linear-gradient(155deg, rgba(11, 20, 14, 0.96) 0%, #060b08 100%);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .kx-contact-panel-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+    .kx-contact-panel-sub {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 1.5rem;
+      line-height: 1.55;
+    }
+    .kx-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .kx-form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+    .kx-form-field--full {
+      grid-column: 1 / -1;
+    }
+    .kx-form-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #e6efe9;
+      letter-spacing: 0.02em;
+    }
+    .kx-form-label span {
+      color: #eeff04;
+    }
+    .kx-form-control {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      background: #08120c;
+      border: 1px solid rgba(28, 133, 78, 0.52);
+      border-radius: 12px;
+      padding: 0.78rem 0.95rem;
+      color: #ffffff;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .kx-form-control:focus {
+      border-color: #eeff04;
+      box-shadow: 0 0 0 3px rgba(238, 255, 4, 0.16);
+    }
+    .kx-form-control::placeholder {
+      color: #7c9385;
+    }
+    textarea.kx-form-control {
+      min-height: 118px;
+      resize: vertical;
+    }
+    .kx-lead-submit {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 999px;
+      padding: 0.9rem 1.5rem;
+      background: #eeff04;
+      color: #070b08;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 26px rgba(238, 255, 4, 0.26);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .kx-lead-submit:hover:not(:disabled) {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(238, 255, 4, 0.36);
+    }
+    .kx-lead-submit:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+    .kx-form-status {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: #fca5a5;
+      min-height: 1.2em;
+    }
+    .kx-sidebar-card {
+      height: 100%;
+      background: linear-gradient(155deg, rgba(10, 17, 32, 0.92) 0%, #050912 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+    .kx-sidebar-card .kx-contact-sidebar-title {
+      color: #ffffff;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .kx-sidebar-card .kx-contact-eyebrow {
+      color: #f5d061;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+    .kx-sidebar-card .kx-contact-link {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .kx-sidebar-card .kx-contact-link:hover {
+      color: #eeff04;
+    }
+    .kx-sidebar-card .kx-contact-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .kx-wa-quick-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 999px;
+      padding: 0.8rem 1.25rem;
+      background: rgba(28, 133, 78, 0.2);
+      border: 1.5px solid #1c854e;
+      color: #eeff04 !important;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .kx-wa-quick-btn:hover {
+      background: #1c854e;
+      border-color: #eeff04;
+      color: #ffffff !important;
+    }
+    .kx-sidebar-bundle {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .kx-sidebar-bundle .kx-contact-bundle-name {
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .kx-sidebar-bundle .kx-contact-bundle-price {
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    @media (max-width: 767.98px) {
+      .kx-contact-section-dark {
+        padding: 2.5rem 0 3.75rem !important;
+      }
+      .kx-contact-panel,
+      .kx-sidebar-card {
+        padding: 1.35rem;
+      }
+      .kx-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <div class="block kx-contact-section kx-contact-section-dark">
     <div class="container">
-      <div class="row justify-content-between g-5">
+      <div class="row justify-content-between g-4 g-lg-5">
         <div class="col-12 col-lg-7">
-          <div id="kxInlineAuditHost" class="kx-inline-audit-wrap"></div>
+          <div class="kx-contact-panel">
+            <h2 class="kx-contact-panel-title">Request Your Free 15-Min AI &amp; Revenue Audit</h2>
+            <p class="kx-contact-panel-sub">Share your growth bottleneck below. We&rsquo;ll review your search visibility, ad tracking, and conversion funnel and reply within 24 hours.</p>
+            <form id="kinetix-lead-form" novalidate>
+              <div class="kx-form-grid">
+                <div class="kx-form-field">
+                  <label class="kx-form-label" for="lead-name">Full Name <span>*</span></label>
+                  <input class="kx-form-control" type="text" id="lead-name" name="name" placeholder="Jane Doe" autocomplete="name" required>
+                </div>
+                <div class="kx-form-field">
+                  <label class="kx-form-label" for="lead-email">Work Email <span>*</span></label>
+                  <input class="kx-form-control" type="email" id="lead-email" name="email" placeholder="jane@company.com" autocomplete="email" required>
+                </div>
+                <div class="kx-form-field">
+                  <label class="kx-form-label" for="lead-phone">Phone / WhatsApp Number</label>
+                  <input class="kx-form-control" type="tel" id="lead-phone" name="phone" placeholder="+91 9560567598" autocomplete="tel">
+                </div>
+                <div class="kx-form-field">
+                  <label class="kx-form-label" for="lead-service">Service Needed <span>*</span></label>
+                  <select class="kx-form-control" id="lead-service" name="service" required>
+                    <option value="Next-Gen Search (SEO/GEO)">Next-Gen Search (SEO/GEO)</option>
+                    <option value="Performance Marketing">Performance Marketing</option>
+                    <option value="AI Automation">AI Automation</option>
+                    <option value="Web &amp; Funnel Development">Web &amp; Funnel Development</option>
+                    <option value="Analytics &amp; Tracking">Analytics &amp; Tracking</option>
+                  </select>
+                </div>
+                <div class="kx-form-field kx-form-field--full">
+                  <label class="kx-form-label" for="lead-message">Project Details / Message</label>
+                  <textarea class="kx-form-control" id="lead-message" name="message" rows="4" placeholder="Tell us about your website, target market, and growth goals..."></textarea>
+                </div>
+                <div class="kx-form-field kx-form-field--full">
+                  <button type="submit" class="kx-lead-submit">Book Free Audit</button>
+                  <p id="kx-form-status" class="kx-form-status" role="alert" aria-live="polite"></p>
+                </div>
+              </div>
+            </form>
+          </div>
         </div>
 
         <div class="col-12 col-lg-5">
-          <div class="contact-details-box ps-lg-4">
+          <div class="kx-sidebar-card">
             <h2 class="kx-contact-sidebar-title">Direct Contact</h2>
-            <div class="kx-contact-item">
-              <p class="kx-contact-eyebrow">WhatsApp (Instant Reply)</p>
-              <a class="kx-contact-link" href="https://wa.me/919560567598" target="_blank" rel="noopener">+91 9560567598</a>
+            <div>
+              <p class="kx-contact-eyebrow">Phone / WhatsApp</p>
+              <a class="kx-contact-link" href="tel:+919560567598">9560567598</a>
             </div>
-            <div class="kx-contact-item">
+            <div>
               <p class="kx-contact-eyebrow">Email Us</p>
-              <a class="kx-contact-link" href="mailto:reachout.kinetix@gmail.com">reachout.kinetix@gmail.com</a>
+              <a class="kx-contact-link" href="mailto:reachout.Kinetix@gmail.com">reachout.Kinetix@gmail.com</a>
             </div>
-            <div class="kx-contact-item">
+            <div>
+              <a class="kx-wa-quick-btn" href="https://wa.me/919560567598" target="_blank" rel="noopener">Quick-Chat on WhatsApp</a>
+            </div>
+            <div>
               <p class="kx-contact-eyebrow">Target Industries</p>
               <ul class="kx-contact-list">
                 <li>Healthcare &amp; Aesthetic Clinics</li>
@@ -176,11 +414,11 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
                 <li>B2B Tech &amp; Professional Services</li>
               </ul>
             </div>
-            <div class="mb-4">
+            <div class="kx-sidebar-bundle">
               <p class="kx-contact-eyebrow">Flagship Bundle</p>
               <p class="kx-contact-bundle-name">The Kinetix Growth Engine</p>
               <p class="kx-contact-bundle-price">Full-Stack Custom Growth Deployment</p>
-              <a href="index.html#growth-architecture" class="btn btn-yellow mt-3" data-cms-href="primary_cta_url" data-cms="primary_cta_text">Explore Bundle Details</a>
+              <a href="index.html#growth-architecture" class="btn btn-yellow w-100" data-cms-href="primary_cta_url" data-cms="primary_cta_text">Explore Bundle Details</a>
             </div>
           </div>
         </div>
@@ -346,6 +584,63 @@ lottieCanvases.forEach((canvas) => {
         page_path: window.location.pathname
       });
     }
+  });
+})();
+</script>
+<script>
+(function () {
+  var GOOGLE_SHEET_SCRIPT_URL = "GOOGLE_SHEET_SCRIPT_URL";
+  var form = document.getElementById("kinetix-lead-form");
+  if (!form) return;
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var statusEl = document.getElementById("kx-form-status");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = (document.getElementById("lead-name").value || "").trim();
+    var email = (document.getElementById("lead-email").value || "").trim();
+    var phone = (document.getElementById("lead-phone").value || "").trim();
+    var service = (document.getElementById("lead-service").value || "").trim();
+    var message = (document.getElementById("lead-message").value || "").trim();
+
+    if (!name || !email) {
+      if (statusEl) statusEl.textContent = "Please fill in your Full Name and Work Email.";
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
+    if (statusEl) statusEl.textContent = "";
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "lead_form_submit",
+      service: service
+    });
+
+    fetch(GOOGLE_SHEET_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain"
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        phone: phone,
+        service: service,
+        message: message,
+        source: window.location.href
+      })
+    })
+      .catch(function () {
+        // Proceed to confirmation page even if placeholder URL is not yet configured
+      })
+      .finally(function () {
+        window.location.href = "/thank-you.html";
+      });
   });
 })();
 </script>
