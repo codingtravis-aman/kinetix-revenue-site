@@ -30,7 +30,7 @@
 - [About Kinetix Revenue](https://kinetixrevenue.com/about.html)
 - [AI Revenue Ops](https://kinetixrevenue.com/ai-excellence.html)
 - [Free 15-Min Strategy & AI Audit](https://kinetixrevenue.com/ai-website-audit.html)
-- [Answer Engine Optimisation (AEO) Guide](https://kinetixrevenue.com/guide/aeo-guide.html)
+- [Answer Engine Optimisation (AEO) Guide](https://kinetixrevenue.com/tools.html)
 - [Technical SEO Checklist for AI Search](https://kinetixrevenue.com/blog/technical-seo-checklist.html)
 - [Insights & Playbooks](https://kinetixrevenue.com/blog/index.html)
 - [Contact & Book Free Audit](https://kinetixrevenue.com/contact.html)
