@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .snapshots/
 kinetix-revenue.zip
+kinetix-revenue/
+scripts/
 scratch_*.py
 .DS_Store
 Thumbs.db
