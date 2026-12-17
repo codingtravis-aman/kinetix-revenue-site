@@ -6764,7 +6764,12 @@ body {
 }
 .content-box-masonry-items .content-box-masonry-item .content-box-masonry-inner .content-bg-image {
     position: relative !important;
-    height: 220px !important;
+    height: auto !important;
+    aspect-ratio: 1043 / 627;
+    max-height: 300px;
+    width: 100%;
+    overflow: hidden;
+    background: #07120b;
     flex-shrink: 0;
 }
 .content-box-masonry-items .content-box-masonry-item .content-box-masonry-inner .content-grid-box,
