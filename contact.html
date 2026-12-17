@@ -863,21 +863,6 @@ lottieCanvases.forEach((canvas) => {
     });
   });
 
-  // Auto-populate ?url= and ?service= from URLSearchParams
-  try {
-    var params = new URLSearchParams(window.location.search);
-    var urlParam = (params.get("url") || "").trim();
-    var svcParam = (params.get("service") || "").trim();
-    var websiteField = document.getElementById("lead-website");
-    if (urlParam && websiteField) {
-      websiteField.value = /^https?:\/\//i.test(urlParam) ? urlParam : "https://" + urlParam;
-    }
-    if (svcParam && FOCUS_HINTS[svcParam]) {
-      syncServiceUI(svcParam);
-      document.addEventListener("DOMContentLoaded", function () { syncServiceUI(svcParam); });
-    }
-  } catch (pErr) {}
-
   var FOCUS_HINTS = {
     "Next-Gen Search (SEO/GEO)": "Google Search, Maps Pack & AI citation visibility (ChatGPT / Perplexity / Google AI Overviews).",
     "Performance Marketing": "Google, Meta & LinkedIn ad spend efficiency, ROAS leaks, and cost-per-booked-call.",
@@ -897,6 +882,20 @@ lottieCanvases.forEach((canvas) => {
       hintEl.innerHTML = "<strong>Audit Focus:</strong> " + FOCUS_HINTS[value];
     }
   }
+
+  // Auto-populate ?url= and ?service= from URLSearchParams (after FOCUS_HINTS & syncServiceUI are defined)
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var urlParam = (params.get("url") || "").trim();
+    var svcParam = (params.get("service") || "").trim();
+    var websiteField = document.getElementById("lead-website");
+    if (urlParam && websiteField) {
+      websiteField.value = /^https?:\/\//i.test(urlParam) ? urlParam : "https://" + urlParam;
+    }
+    if (svcParam && FOCUS_HINTS[svcParam]) {
+      syncServiceUI(svcParam);
+    }
+  } catch (pErr) {}
 
   pills.forEach(function (pill) {
     pill.addEventListener("click", function () {
