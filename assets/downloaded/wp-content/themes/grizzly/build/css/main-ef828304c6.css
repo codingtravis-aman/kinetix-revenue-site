@@ -9713,6 +9713,10 @@ footer .wp-google-based {
   font-size: 16px;
   line-height: 1.4;
 }
+footer .wp-gr .rpi-stars,
+footer .rpi-stars {
+  color: #eeff04 !important;
+}
 
 /* 6. Fix Blank White Gap in Revenue Systems on Tablet (768px-1199.98px) */
 @media (min-width: 768px) and (max-width: 1199.98px) {
