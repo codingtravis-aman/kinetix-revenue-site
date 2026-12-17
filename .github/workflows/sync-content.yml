@@ -6,7 +6,9 @@ on:
       - main
     paths:
       - "content/pages/*.json"
+      - "content/blog/*.md"
       - "scripts/sync_page_content.py"
+      - "scripts/sync_blog_posts.py"
   workflow_dispatch:
 
 permissions:
@@ -24,16 +26,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run CMS content sync
-        run: python scripts/sync_page_content.py
+      - name: Run CMS content & blog sync
+        run: |
+          python scripts/sync_page_content.py
+          python scripts/sync_blog_posts.py
 
       - name: Commit updated HTML pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [[ -n "$(git status --porcelain)" ]]; then
-            git add index.html about.html ai-website-audit.html contact.html work/index.html services/*.html
-            git commit -m "chore(cms): sync page content from admin JSON"
+            git add index.html about.html ai-website-audit.html contact.html work/index.html services/*.html blog/*.html sitemap.xml
+            git commit -m "chore(cms): sync page and blog content from admin"
             git push
           else
             echo "No HTML changes to commit."
