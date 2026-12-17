@@ -137,11 +137,16 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
   <div class="inner-hero-block align-items-center position-relative inner-banner kx-contact-hero">
     <div class="container">
       <div class="row">
-        <div class="col-12 col-lg-8">
+        <div class="col-12 col-lg-9">
           <span class="kx-eyebrow mb-2 d-inline-block" data-cms="hero_eyebrow">KINETIX REVENUE</span>
           <h1 class="text-white mb-3" data-cms="hero_h1" data-cms-html="true">Book Free 15-Min Strategy <span>&amp; AI Audit.</span></h1>
           <div class="text-white text-large kx-contact-lead">
-            <p data-cms="hero_subtext">Select your core service and industry below, or message us directly on WhatsApp (+91 9560567598) or email (reachout.kinetix@gmail.com).</p>
+            <p data-cms="hero_subtext">Tell us where your pipeline is leaking. We&rsquo;ll audit your search visibility, ad tracking, and conversion funnel and send a tailored action plan within 24 hours.</p>
+          </div>
+          <div class="kx-hero-trust-row">
+            <span class="kx-hero-trust-pill"><strong>&#9733; 5.0</strong> (105 Google Reviews)</span>
+            <span class="kx-hero-trust-pill"><strong>24h</strong> Response SLA</span>
+            <span class="kx-hero-trust-pill"><strong>100% Free</strong> &middot; Zero Obligation</span>
           </div>
         </div>
       </div>
@@ -149,31 +154,107 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
   </div>
 
   <style id="kx-contact-page-styles">
+    .kx-hero-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.35rem;
+    }
+    .kx-hero-trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(28, 133, 78, 0.16);
+      border: 1px solid rgba(238, 255, 4, 0.28);
+      color: #e6efe9;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .kx-hero-trust-pill strong {
+      color: #eeff04;
+      font-weight: 700;
+    }
     .kx-contact-section-dark {
       background:
         radial-gradient(ellipse 75% 45% at 50% 0%, rgba(28, 133, 78, 0.22), transparent 72%),
         #050a06 !important;
       color: #f4f7f5 !important;
-      padding: 4rem 0 5.5rem !important;
+      padding: 3.5rem 0 5.5rem !important;
     }
     .kx-contact-panel {
       background: linear-gradient(155deg, rgba(11, 20, 14, 0.96) 0%, #060b08 100%);
       border: 1px solid rgba(212, 175, 55, 0.34);
-      border-radius: 20px;
-      padding: 2rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-radius: 22px;
+      padding: 2.15rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .kx-panel-badge {
+      display: inline-block;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(238, 255, 4, 0.14);
+      border: 1px solid rgba(238, 255, 4, 0.4);
+      color: #eeff04;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
     }
     .kx-contact-panel-title {
-      font-size: 1.55rem;
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
     }
     .kx-contact-panel-sub {
       font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.72);
-      margin-bottom: 1.5rem;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 1.35rem;
       line-height: 1.55;
+    }
+    .kx-service-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .kx-service-pill {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(28, 133, 78, 0.45);
+      border-radius: 999px;
+      padding: 0.46rem 0.88rem;
+      color: #d8e5dd;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .kx-service-pill:hover {
+      border-color: #eeff04;
+      color: #ffffff;
+    }
+    .kx-service-pill.is-active {
+      background: #eeff04;
+      border-color: #eeff04;
+      color: #070b08;
+      font-weight: 700;
+    }
+    .kx-audit-focus-hint {
+      background: rgba(28, 133, 78, 0.13);
+      border: 1px solid rgba(28, 133, 78, 0.36);
+      border-radius: 12px;
+      padding: 0.7rem 0.95rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.86rem;
+      color: #d2e4d9;
+      line-height: 1.45;
+    }
+    .kx-audit-focus-hint strong {
+      color: #eeff04;
     }
     .kx-form-grid {
       display: grid;
@@ -207,7 +288,7 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
       border-radius: 12px;
       padding: 0.78rem 0.95rem;
       color: #ffffff;
-      font-size: 0.96rem;
+      font-size: 16px;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -219,15 +300,15 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
       color: #7c9385;
     }
     textarea.kx-form-control {
-      min-height: 118px;
+      min-height: 112px;
       resize: vertical;
     }
     .kx-lead-submit {
       width: 100%;
-      min-height: 48px;
+      min-height: 52px;
       border: none;
       border-radius: 999px;
-      padding: 0.9rem 1.5rem;
+      padding: 0.95rem 1.5rem;
       background: #eeff04;
       color: #070b08;
       font-size: 1rem;
@@ -249,21 +330,28 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
       opacity: 0.72;
       cursor: wait;
     }
+    .kx-form-privacy {
+      margin: 0.65rem 0 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.58);
+      text-align: center;
+    }
     .kx-form-status {
-      margin-top: 0.75rem;
+      margin-top: 0.6rem;
       font-size: 0.88rem;
       color: #fca5a5;
       min-height: 1.2em;
+      text-align: center;
     }
     .kx-sidebar-card {
       height: 100%;
-      background: linear-gradient(155deg, rgba(10, 17, 32, 0.92) 0%, #050912 100%);
-      border: 1px solid rgba(212, 175, 55, 0.32);
-      border-radius: 20px;
-      padding: 2rem;
+      background: linear-gradient(155deg, rgba(10, 17, 32, 0.94) 0%, #050912 100%);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      border-radius: 22px;
+      padding: 2.15rem;
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 1.25rem;
     }
     .kx-sidebar-card .kx-contact-sidebar-title {
       color: #ffffff;
@@ -271,17 +359,38 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
       font-weight: 700;
       margin: 0;
     }
+    .kx-direct-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .kx-direct-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(238, 255, 4, 0.12);
+      border: 1px solid rgba(238, 255, 4, 0.3);
+      color: #eeff04;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .kx-sidebar-card .kx-contact-eyebrow {
       color: #f5d061;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.2rem;
     }
     .kx-sidebar-card .kx-contact-link {
       color: #ffffff;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
       text-decoration: none;
       word-break: break-word;
@@ -289,19 +398,26 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
     .kx-sidebar-card .kx-contact-link:hover {
       color: #eeff04;
     }
-    .kx-sidebar-card .kx-contact-list {
-      margin: 0;
-      padding-left: 1.15rem;
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 0.92rem;
-      line-height: 1.7;
+    .kx-industry-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .kx-industry-pill {
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 500;
     }
     .kx-wa-quick-btn {
       width: 100%;
       min-height: 48px;
       border-radius: 999px;
-      padding: 0.8rem 1.25rem;
-      background: rgba(28, 133, 78, 0.2);
+      padding: 0.82rem 1.25rem;
+      background: rgba(28, 133, 78, 0.22);
       border: 1.5px solid #1c854e;
       color: #eeff04 !important;
       font-weight: 700;
@@ -310,6 +426,7 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0.5rem;
       text-align: center;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
@@ -330,12 +447,51 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
     }
     .kx-sidebar-bundle .kx-contact-bundle-price {
       color: rgba(255, 255, 255, 0.68);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-bottom: 0.9rem;
+    }
+    .kx-next-steps {
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .kx-next-steps-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+    .kx-next-step-card {
+      height: 100%;
+      padding: 1.35rem 1.4rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(28, 133, 78, 0.3);
+    }
+    .kx-next-step-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #eeff04;
+      margin-bottom: 0.45rem;
+    }
+    .kx-next-step-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+    .kx-next-step-card p {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.72);
+      margin: 0;
     }
     @media (max-width: 767.98px) {
       .kx-contact-section-dark {
-        padding: 2.5rem 0 3.75rem !important;
+        padding: 2.25rem 0 3.75rem !important;
       }
       .kx-contact-panel,
       .kx-sidebar-card {
@@ -344,6 +500,13 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
       .kx-form-grid {
         grid-template-columns: 1fr;
       }
+      .kx-service-pills {
+        gap: 0.4rem;
+      }
+      .kx-service-pill {
+        font-size: 0.78rem;
+        padding: 0.42rem 0.75rem;
+      }
     }
   </style>
   <div class="block kx-contact-section kx-contact-section-dark">
@@ -351,8 +514,19 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
       <div class="row justify-content-between g-4 g-lg-5">
         <div class="col-12 col-lg-7">
           <div class="kx-contact-panel">
-            <h2 class="kx-contact-panel-title">Request Your Free 15-Min AI &amp; Revenue Audit</h2>
-            <p class="kx-contact-panel-sub">Share your growth bottleneck below. We&rsquo;ll review your search visibility, ad tracking, and conversion funnel and reply within 24 hours.</p>
+            <span class="kx-panel-badge">Free 15-Min Growth Diagnostic</span>
+            <h2 class="kx-contact-panel-title">Request Your Free AI &amp; Revenue Audit</h2>
+            <p class="kx-contact-panel-sub">Pick your primary bottleneck below and share your details. We&rsquo;ll reply within 24 hours with concrete findings.</p>
+            <div class="kx-service-pills" role="group" aria-label="Quick select service">
+              <button type="button" class="kx-service-pill is-active" data-service="Next-Gen Search (SEO/GEO)">Next-Gen Search (SEO/GEO)</button>
+              <button type="button" class="kx-service-pill" data-service="Performance Marketing">Performance Marketing</button>
+              <button type="button" class="kx-service-pill" data-service="AI Automation">AI Automation</button>
+              <button type="button" class="kx-service-pill" data-service="Web &amp; Funnel Development">Web &amp; Funnel Development</button>
+              <button type="button" class="kx-service-pill" data-service="Analytics &amp; Tracking">Analytics &amp; Tracking</button>
+            </div>
+            <div id="kx-audit-focus-hint" class="kx-audit-focus-hint">
+              <strong>Audit Focus:</strong> Google Search, Maps Pack &amp; AI citation visibility (ChatGPT / Perplexity / Google AI Overviews).
+            </div>
             <form id="kinetix-lead-form" novalidate>
               <div class="kx-form-grid">
                 <div class="kx-form-field">
@@ -378,11 +552,16 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
                   </select>
                 </div>
                 <div class="kx-form-field kx-form-field--full">
-                  <label class="kx-form-label" for="lead-message">Project Details / Message</label>
-                  <textarea class="kx-form-control" id="lead-message" name="message" rows="4" placeholder="Tell us about your website, target market, and growth goals..."></textarea>
+                  <label class="kx-form-label" for="lead-website">Website URL (optional)</label>
+                  <input class="kx-form-control" type="url" id="lead-website" name="website" placeholder="https://yourcompany.com" autocomplete="url">
                 </div>
                 <div class="kx-form-field kx-form-field--full">
-                  <button type="submit" class="kx-lead-submit">Book Free Audit</button>
+                  <label class="kx-form-label" for="lead-message">Project Details / Message</label>
+                  <textarea class="kx-form-control" id="lead-message" name="message" rows="4" placeholder="Tell us about your current monthly leads, ad spend, or growth goals..."></textarea>
+                </div>
+                <div class="kx-form-field kx-form-field--full">
+                  <button type="submit" class="kx-lead-submit">Book Free Audit &rarr;</button>
+                  <p class="kx-form-privacy">No spam. 100% confidential audit delivered within 24 hours.</p>
                   <p id="kx-form-status" class="kx-form-status" role="alert" aria-live="polite"></p>
                 </div>
               </div>
@@ -393,32 +572,69 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
         <div class="col-12 col-lg-5">
           <div class="kx-sidebar-card">
             <h2 class="kx-contact-sidebar-title">Direct Contact</h2>
-            <div>
-              <p class="kx-contact-eyebrow">Phone / WhatsApp</p>
-              <a class="kx-contact-link" href="tel:+919560567598">9560567598</a>
+            <div class="kx-direct-item">
+              <span class="kx-direct-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <p class="kx-contact-eyebrow">Phone / WhatsApp</p>
+                <a class="kx-contact-link" href="tel:+919560567598">9560567598</a>
+              </div>
             </div>
-            <div>
-              <p class="kx-contact-eyebrow">Email Us</p>
-              <a class="kx-contact-link" href="mailto:reachout.Kinetix@gmail.com">reachout.Kinetix@gmail.com</a>
+            <div class="kx-direct-item">
+              <span class="kx-direct-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <p class="kx-contact-eyebrow">Email Us</p>
+                <a class="kx-contact-link" href="mailto:reachout.Kinetix@gmail.com">reachout.Kinetix@gmail.com</a>
+              </div>
             </div>
             <div>
               <a class="kx-wa-quick-btn" href="https://wa.me/919560567598" target="_blank" rel="noopener">Quick-Chat on WhatsApp</a>
             </div>
             <div>
-              <p class="kx-contact-eyebrow">Target Industries</p>
-              <ul class="kx-contact-list">
-                <li>Healthcare &amp; Aesthetic Clinics</li>
-                <li>Education &amp; Admissions</li>
-                <li>Real Estate</li>
-                <li>Home Improvement &amp; Contractors</li>
-                <li>B2B Tech &amp; Professional Services</li>
-              </ul>
+              <p class="kx-contact-eyebrow">Industries We Scale</p>
+              <div class="kx-industry-pills">
+                <span class="kx-industry-pill">Healthcare &amp; Clinics</span>
+                <span class="kx-industry-pill">Education &amp; Admissions</span>
+                <span class="kx-industry-pill">Real Estate</span>
+                <span class="kx-industry-pill">Home Improvement</span>
+                <span class="kx-industry-pill">B2B Tech &amp; Services</span>
+              </div>
             </div>
             <div class="kx-sidebar-bundle">
               <p class="kx-contact-eyebrow">Flagship Bundle</p>
               <p class="kx-contact-bundle-name">The Kinetix Growth Engine</p>
               <p class="kx-contact-bundle-price">Full-Stack Custom Growth Deployment</p>
               <a href="index.html#growth-architecture" class="btn btn-yellow w-100" data-cms-href="primary_cta_url" data-cms="primary_cta_text">Explore Bundle Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kx-next-steps">
+        <h2 class="kx-next-steps-title">What Happens After You Submit?</h2>
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <div class="kx-next-step-card">
+              <span class="kx-next-step-num">STEP 01</span>
+              <h3>We Audit Your Funnel &amp; Tracking</h3>
+              <p>We inspect your search rankings, AI visibility, ad tracking accuracy, and mobile landing page speed.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="kx-next-step-card">
+              <span class="kx-next-step-num">STEP 02</span>
+              <h3>15-Min Strategy Walkthrough</h3>
+              <p>We share the exact revenue leaks we found and walk you through quick-win fixes in under 15 minutes.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="kx-next-step-card">
+              <span class="kx-next-step-num">STEP 03</span>
+              <h3>Actionable 90-Day Roadmap</h3>
+              <p>You keep the full audit and roadmap whether we partner together or your in-house team executes it.</p>
             </div>
           </div>
         </div>
@@ -594,14 +810,52 @@ lottieCanvases.forEach((canvas) => {
   if (!form) return;
   var submitBtn = form.querySelector('button[type="submit"]');
   var statusEl = document.getElementById("kx-form-status");
+  var serviceSelect = document.getElementById("lead-service");
+  var hintEl = document.getElementById("kx-audit-focus-hint");
+  var pills = document.querySelectorAll(".kx-service-pill");
+
+  var FOCUS_HINTS = {
+    "Next-Gen Search (SEO/GEO)": "Google Search, Maps Pack & AI citation visibility (ChatGPT / Perplexity / Google AI Overviews).",
+    "Performance Marketing": "Google, Meta & LinkedIn ad spend efficiency, ROAS leaks, and cost-per-booked-call.",
+    "AI Automation": "Sub-5s WhatsApp AI lead qualification, CRM sync, and automated appointment booking.",
+    "Web & Funnel Development": "Mobile speed (Core Web Vitals), landing page conversion friction, and checkout/booking flow.",
+    "Analytics & Tracking": "GA4 + Server-Side GTM + Meta CAPI signal recovery so zero conversions go unattributed."
+  };
+
+  function syncServiceUI(value) {
+    if (serviceSelect && serviceSelect.value !== value) {
+      serviceSelect.value = value;
+    }
+    pills.forEach(function (pill) {
+      pill.classList.toggle("is-active", pill.getAttribute("data-service") === value);
+    });
+    if (hintEl && FOCUS_HINTS[value]) {
+      hintEl.innerHTML = "<strong>Audit Focus:</strong> " + FOCUS_HINTS[value];
+    }
+  }
+
+  pills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      syncServiceUI(pill.getAttribute("data-service"));
+    });
+  });
+
+  if (serviceSelect) {
+    serviceSelect.addEventListener("change", function () {
+      syncServiceUI(serviceSelect.value);
+    });
+  }
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     var name = (document.getElementById("lead-name").value || "").trim();
     var email = (document.getElementById("lead-email").value || "").trim();
     var phone = (document.getElementById("lead-phone").value || "").trim();
-    var service = (document.getElementById("lead-service").value || "").trim();
-    var message = (document.getElementById("lead-message").value || "").trim();
+    var service = (serviceSelect ? serviceSelect.value : "").trim();
+    var websiteEl = document.getElementById("lead-website");
+    var website = websiteEl ? (websiteEl.value || "").trim() : "";
+    var rawMessage = (document.getElementById("lead-message").value || "").trim();
+    var message = website ? (rawMessage ? rawMessage + "\nWebsite: " + website : "Website: " + website) : rawMessage;
 
     if (!name || !email) {
       if (statusEl) statusEl.textContent = "Please fill in your Full Name and Work Email.";
@@ -645,7 +899,7 @@ lottieCanvases.forEach((canvas) => {
       if (statusEl) statusEl.textContent = "Something went wrong. Please try again.";
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Book Free Audit";
+        submitBtn.innerHTML = "Book Free Audit &rarr;";
       }
     }
   });
