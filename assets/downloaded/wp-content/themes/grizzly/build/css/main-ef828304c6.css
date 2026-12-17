@@ -9525,21 +9525,31 @@ body.blog .latest-post-grid-block {
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
+    position: relative;
+    padding-bottom: 1.5rem;
 }
 .kx-pipeline-pair {
+    position: sticky;
+    top: 108px;
+    transform-origin: center top;
     align-items: center;
     margin-left: 0 !important;
     margin-right: 0 !important;
     padding: 1.75rem 1.25rem;
     border-radius: 22px;
     background:
-        radial-gradient(ellipse 85% 60% at 15% 0%, rgba(28, 133, 78, 0.22), transparent 68%),
-        linear-gradient(155deg, rgba(11, 20, 14, 0.96) 0%, #050906 100%);
-    border: 1px solid rgba(28, 133, 78, 0.36);
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        radial-gradient(ellipse 85% 60% at 15% 0%, rgba(28, 133, 78, 0.24), transparent 68%),
+        linear-gradient(155deg, #0b1610 0%, #050906 100%);
+    border: 1px solid rgba(28, 133, 78, 0.42);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55), 0 24px 56px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(238, 255, 4, 0.16);
+    transition: border-color 0.3s ease;
     will-change: transform, opacity;
 }
+.kx-pipeline-pair:nth-child(1) { z-index: 1; }
+.kx-pipeline-pair:nth-child(2) { z-index: 2; }
+.kx-pipeline-pair:nth-child(3) { z-index: 3; }
+.kx-pipeline-pair:nth-child(4) { z-index: 4; }
+.kx-pipeline-pair:nth-child(5) { z-index: 5; }
 .kx-pipeline-pair:hover {
     border-color: rgba(238, 255, 4, 0.45);
     box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(238, 255, 4, 0.14);
@@ -9598,6 +9608,7 @@ body.blog .latest-post-grid-block {
         gap: 1.75rem;
     }
     .kx-pipeline-pair {
+        top: 78px;
         padding: 1.35rem 0.65rem;
         border-radius: 18px;
     }
