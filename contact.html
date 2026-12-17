@@ -589,13 +589,13 @@ lottieCanvases.forEach((canvas) => {
 </script>
 <script>
 (function () {
-  var GOOGLE_SHEET_SCRIPT_URL = "GOOGLE_SHEET_SCRIPT_URL";
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-c0gLJMeRsIKePJH908cEcEP5R9Ivj43v5WIN4DjosHhrU8bTz5MfE37jg0eB_aDU_w/exec";
   var form = document.getElementById("kinetix-lead-form");
   if (!form) return;
   var submitBtn = form.querySelector('button[type="submit"]');
   var statusEl = document.getElementById("kx-form-status");
 
-  form.addEventListener("submit", function (e) {
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
     var name = (document.getElementById("lead-name").value || "").trim();
     var email = (document.getElementById("lead-email").value || "").trim();
@@ -612,35 +612,42 @@ lottieCanvases.forEach((canvas) => {
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
     }
-    if (statusEl) statusEl.textContent = "";
+    if (statusEl) statusEl.textContent = "Sending...";
 
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: "lead_form_submit",
-      service: service
-    });
+    var payload = {
+      name: name,
+      email: email,
+      phone: phone,
+      service: service,
+      message: message,
+      source: window.location.href
+    };
 
-    fetch(GOOGLE_SHEET_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain"
-      },
-      body: JSON.stringify({
-        name: name,
-        email: email,
-        phone: phone,
-        service: service,
-        message: message,
-        source: window.location.href
-      })
-    })
-      .catch(function () {
-        // Proceed to confirmation page even if placeholder URL is not yet configured
-      })
-      .finally(function () {
-        window.location.href = "/thank-you.html";
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain"
+        },
+        body: JSON.stringify(payload)
       });
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "lead_form_submit",
+        service: payload.service
+      });
+
+      form.reset();
+      window.location.href = "/thank-you.html";
+    } catch (err) {
+      if (statusEl) statusEl.textContent = "Something went wrong. Please try again.";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Book Free Audit";
+      }
+    }
   });
 })();
 </script>
