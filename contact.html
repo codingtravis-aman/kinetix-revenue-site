@@ -102,6 +102,7 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
                         </div>
                     </li>
                     <li class="main-menu-items"><a href="work/index.html">Our Work</a></li>
+                    <li class="main-menu-items"><a href="pricing.html">Pricing</a></li>
                     <li class="main-menu-items menu-item-has-children">
                         <a href="javascript:void(0)" role="button">Why Us<span class="nav-arrow-svg"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none"><path d="M7.43966 8.49015L1.04532 1.94356C0.876106 1.75792 0.813775 1.49552 0.880775 1.25118C0.947853 1.00681 1.13463 0.815881 1.37367 0.747293C1.61271 0.678797 1.86937 0.742519 2.05096 0.915503L7.95197 6.94806L13.853 0.915503C13.9858 0.778056 14.1669 0.700775 14.3558 0.700775C14.5447 0.700775 14.7258 0.778061 14.8586 0.915503C14.9919 1.05189 15.0667 1.23676 15.0667 1.42953C15.0667 1.6223 14.9919 1.80718 14.8586 1.94356L8.42633 8.49015C8.29432 8.62168 8.11733 8.69525 7.933 8.69525C7.74866 8.69525 7.57167 8.62168 7.43966 8.49015Z" fill="#FFFFFF"/></svg></span></a>
                         <div class="mega-menu-dropdown dropdown-why-us">
@@ -536,18 +537,22 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
               </div>
               <div class="kx-form-grid">
                 <div class="kx-form-field">
+                  <label class="kx-form-label" for="lead-email">Work Email <span>*</span></label>
+                  <input class="kx-form-control" type="email" inputmode="email" id="lead-email" name="email" placeholder="jane@company.com" autocomplete="email" required>
+                </div>
+                <div class="kx-form-field">
+                  <label class="kx-form-label" for="lead-website">Website URL <span>*</span></label>
+                  <input class="kx-form-control" type="url" inputmode="url" id="lead-website" name="website" placeholder="https://yourcompany.com" autocomplete="url" required>
+                </div>
+                <div class="kx-form-field">
                   <label class="kx-form-label" for="lead-name">Full Name <span>*</span></label>
                   <input class="kx-form-control" type="text" id="lead-name" name="name" placeholder="Jane Doe" autocomplete="name" required>
                 </div>
                 <div class="kx-form-field">
-                  <label class="kx-form-label" for="lead-email">Work Email <span>*</span></label>
-                  <input class="kx-form-control" type="email" id="lead-email" name="email" placeholder="jane@company.com" autocomplete="email" required>
+                  <label class="kx-form-label" for="lead-phone">WhatsApp / Phone <small style="font-weight:400;opacity:0.75;">(For instant WhatsApp audit link)</small></label>
+                  <input class="kx-form-control" type="tel" inputmode="tel" id="lead-phone" name="phone" placeholder="+1 512 555 0199" autocomplete="tel">
                 </div>
-                <div class="kx-form-field">
-                  <label class="kx-form-label" for="lead-phone">Phone / WhatsApp Number</label>
-                  <input class="kx-form-control" type="tel" id="lead-phone" name="phone" placeholder="+91 9560567598" autocomplete="tel">
-                </div>
-                <div class="kx-form-field">
+                <div class="kx-form-field" style="display:none;">
                   <label class="kx-form-label" for="lead-service">Service Needed <span>*</span></label>
                   <select class="kx-form-control" id="lead-service" name="service" required>
                     <option value="Next-Gen Search (SEO/GEO)">Next-Gen Search (SEO/GEO)</option>
@@ -558,16 +563,25 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
                   </select>
                 </div>
                 <div class="kx-form-field kx-form-field--full">
-                  <label class="kx-form-label" for="lead-website">Website URL (optional)</label>
-                  <input class="kx-form-control" type="url" id="lead-website" name="website" placeholder="https://yourcompany.com" autocomplete="url">
+                  <span class="kx-form-label d-block">Monthly Growth Budget</span>
+                  <input type="hidden" id="lead-budget" name="budget" value="$1,500–$3,000/mo">
+                  <div class="kx-service-pills kx-budget-pills" role="group" aria-label="Monthly Growth Budget">
+                    <button type="button" class="kx-service-pill kx-budget-pill" data-budget="< $1,500/mo">&lt; $1,500/mo</button>
+                    <button type="button" class="kx-service-pill kx-budget-pill is-active" data-budget="$1,500–$3,000/mo">$1,500&ndash;$3,000/mo</button>
+                    <button type="button" class="kx-service-pill kx-budget-pill" data-budget="$3,000–$10,000/mo">$3,000&ndash;$10,000/mo</button>
+                    <button type="button" class="kx-service-pill kx-budget-pill" data-budget="$10,000+/mo">$10,000+/mo</button>
+                  </div>
                 </div>
                 <div class="kx-form-field kx-form-field--full">
-                  <label class="kx-form-label" for="lead-message">Project Details / Message</label>
-                  <textarea class="kx-form-control" id="lead-message" name="message" rows="4" placeholder="Tell us about your current monthly leads, ad spend, or growth goals..."></textarea>
+                  <button type="button" id="kx-notes-toggle" class="btn btn-link p-0 text-decoration-none" style="color:#eeff04;font-size:0.9rem;font-weight:600;min-height:48px;display:inline-flex;align-items:center;" aria-expanded="false" aria-controls="kx-notes-wrap">+ Add project notes (optional)</button>
+                  <div id="kx-notes-wrap" style="display:none;margin-top:0.4rem;">
+                    <label class="kx-form-label" for="lead-message">Project Details / Message</label>
+                    <textarea class="kx-form-control" id="lead-message" name="message" rows="3" placeholder="Share current monthly leads, ad spend, or specific goals..."></textarea>
+                  </div>
                 </div>
                 <div class="kx-form-field kx-form-field--full">
-                  <button type="submit" class="kx-lead-submit">Book Free Audit &rarr;</button>
-                  <p class="kx-form-privacy">No spam. 100% confidential audit delivered within 24 hours.</p>
+                  <button type="submit" class="kx-lead-submit">Send &amp; Get My Audit Plan &rarr;</button>
+                  <p class="kx-form-privacy">Reviewed within 24h &middot; Slots across EST/CST, GMT &amp; GST &middot; Zero spam</p>
                   <p id="kx-form-status" class="kx-form-status" role="alert" aria-live="polite"></p>
                 </div>
               </div>
@@ -729,6 +743,8 @@ _iub.csLangConfiguration = {"en-GB":{"cookiePolicyId":59066399}};
             <div class="footer-copyright">
                 <p class="copyright">Kinetix Revenue &copy; 2026. All Rights Reserved.</p>
                 <p><a href="https://wa.me/919560567598" target="_blank" rel="noopener noreferrer">WhatsApp +91 9560567598</a> | <a href="mailto:hello@kinetixrevenue.com">hello@kinetixrevenue.com</a> | <a href="contact.html">Contact</a></p>
+            
+                <p class="kx-footer-regions"><strong>Regions:</strong> <a href="austin-growth-agency.html">USA &mdash; Austin</a> &middot; <a href="london-growth-agency.html">UK &mdash; London</a> &middot; <a href="dubai-growth-agency.html">UAE &mdash; Dubai</a></p>
             </div>
             <div class="row">
                 <div class="col-12 col-lg-12"><a href="index.html" class="footer-logo" aria-label="Kinetix Revenue"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M20 4H80C88.8366 4 96 11.1634 96 20V80C96 88.8366 88.8366 96 80 96H20C11.1634 96 4 88.8366 4 80V20C4 11.1634 11.1634 4 20 4ZM27 21V79H39V56L60 79H74L48 50L66 32L76 42V18H52L61 27L39 49V21H27Z"/></svg>INETIX</a></div>
@@ -822,7 +838,45 @@ lottieCanvases.forEach((canvas) => {
   var statusEl = document.getElementById("kx-form-status");
   var serviceSelect = document.getElementById("lead-service");
   var hintEl = document.getElementById("kx-audit-focus-hint");
-  var pills = document.querySelectorAll(".kx-service-pill");
+  var pills = document.querySelectorAll(".kx-service-pill:not(.kx-budget-pill)");
+  var budgetInput = document.getElementById("lead-budget");
+  var budgetPills = document.querySelectorAll(".kx-budget-pill");
+  var notesToggle = document.getElementById("kx-notes-toggle");
+  var notesWrap = document.getElementById("kx-notes-wrap");
+
+  if (notesToggle && notesWrap) {
+    notesToggle.addEventListener("click", function () {
+      var isOpen = notesWrap.style.display !== "none";
+      notesWrap.style.display = isOpen ? "none" : "block";
+      notesToggle.setAttribute("aria-expanded", String(!isOpen));
+      notesToggle.textContent = isOpen ? "+ Add project notes (optional)" : "− Hide project notes";
+    });
+  }
+
+  budgetPills.forEach(function (bp) {
+    bp.addEventListener("click", function () {
+      var bVal = bp.getAttribute("data-budget") || "";
+      if (budgetInput) budgetInput.value = bVal;
+      budgetPills.forEach(function (item) {
+        item.classList.toggle("is-active", item === bp);
+      });
+    });
+  });
+
+  // Auto-populate ?url= and ?service= from URLSearchParams
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var urlParam = (params.get("url") || "").trim();
+    var svcParam = (params.get("service") || "").trim();
+    var websiteField = document.getElementById("lead-website");
+    if (urlParam && websiteField) {
+      websiteField.value = /^https?:\/\//i.test(urlParam) ? urlParam : "https://" + urlParam;
+    }
+    if (svcParam && FOCUS_HINTS[svcParam]) {
+      syncServiceUI(svcParam);
+      document.addEventListener("DOMContentLoaded", function () { syncServiceUI(svcParam); });
+    }
+  } catch (pErr) {}
 
   var FOCUS_HINTS = {
     "Next-Gen Search (SEO/GEO)": "Google Search, Maps Pack & AI citation visibility (ChatGPT / Perplexity / Google AI Overviews).",
@@ -866,11 +920,16 @@ lottieCanvases.forEach((canvas) => {
     var service = (serviceSelect ? serviceSelect.value : "").trim();
     var websiteEl = document.getElementById("lead-website");
     var website = websiteEl ? (websiteEl.value || "").trim() : "";
+    var budget = budgetInput ? (budgetInput.value || "").trim() : "";
     var rawMessage = (document.getElementById("lead-message").value || "").trim();
-    var message = website ? (rawMessage ? rawMessage + "\nWebsite: " + website : "Website: " + website) : rawMessage;
+    var parts = [];
+    if (website) parts.push("Website: " + website);
+    if (budget) parts.push("Budget: " + budget);
+    if (rawMessage) parts.push(rawMessage);
+    var message = parts.join("\n");
 
-    if (!name || !email) {
-      if (statusEl) statusEl.textContent = "Please fill in your Full Name and Work Email.";
+    if (!name || !email || !website) {
+      if (statusEl) statusEl.textContent = "Please fill in your Work Email, Website URL, and Full Name.";
       return;
     }
 
@@ -900,6 +959,7 @@ lottieCanvases.forEach((canvas) => {
       email: email,
       phone: phone,
       service: service,
+      budget: budget,
       message: message,
       source: window.location.href,
       recaptchaToken: recaptchaToken
@@ -915,10 +975,19 @@ lottieCanvases.forEach((canvas) => {
         body: JSON.stringify(payload)
       });
 
+      try {
+        sessionStorage.setItem("kx_lead_submitted", JSON.stringify({
+          service: payload.service,
+          budget: payload.budget || "",
+          source_path: window.location.pathname
+        }));
+      } catch (sErr) {}
+
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: "lead_form_submit",
-        service: payload.service
+        service: payload.service,
+        transport_type: "beacon"
       });
 
       form.reset();
@@ -927,11 +996,12 @@ lottieCanvases.forEach((canvas) => {
       if (statusEl) statusEl.textContent = "Something went wrong. Please try again.";
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = "Book Free Audit &rarr;";
+        submitBtn.innerHTML = "Send &amp; Get My Audit Plan &rarr;";
       }
     }
   });
 })();
 </script>
+<script defer src="assets/js/kx-cro-tracking.js"></script>
 </body>
 </html>
