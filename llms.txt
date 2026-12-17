@@ -33,4 +33,5 @@
 - [Answer Engine Optimisation (AEO) Guide](https://kinetixrevenue.com/tools.html)
 - [Technical SEO Checklist for AI Search](https://kinetixrevenue.com/blog/technical-seo-checklist.html)
 - [Insights & Playbooks](https://kinetixrevenue.com/blog/index.html)
+- [Packages & Pricing](https://kinetixrevenue.com/pricing.html): Monthly growth packages ($399-$1,299/mo) and standalone services.
 - [Contact & Book Free Audit](https://kinetixrevenue.com/contact.html)
