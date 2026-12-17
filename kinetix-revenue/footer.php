@@ -37,9 +37,9 @@
                     <h4 class="h6 text-primary">Ready to scale faster?</h4>
                     <ul class="contact-info">
                         <li><a href="https://wa.me/919560567598" target="_blank" rel="noopener">WhatsApp: +91 9560567598</a></li>
-                        <li><a href="mailto:reachout.kinetix@gmail.com">Email: reachout.kinetix@gmail.com</a></li>
+                        <li><a href="mailto:hello@kinetixrevenue.com">Email: hello@kinetixrevenue.com</a></li>
                     </ul>
-                    <p>WhatsApp: +91 9560567598<br>Email: reachout.kinetix@gmail.com</p>
+                    <p>WhatsApp: +91 9560567598<br>Email: hello@kinetixrevenue.com</p>
                     <a href="https://wa.me/919560567598" target="_blank" rel="noopener" class="btn btn-yellow mt-2 kx-footer-cta">Book Free Audit</a>
                 </div>
                 <div class="col-12 col-lg-12 d-none d-lg-block"><hr></div>
@@ -75,7 +75,7 @@
             </div>
             <div class="footer-copyright">
                 <p class="copyright">Kinetix Revenue &copy; 2026. All Rights Reserved.</p>
-                <p><a href="https://wa.me/919560567598" target="_blank" rel="noopener">WhatsApp +91 9560567598</a> | <a href="mailto:reachout.kinetix@gmail.com">reachout.kinetix@gmail.com</a> | <a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a></p>
+                <p><a href="https://wa.me/919560567598" target="_blank" rel="noopener">WhatsApp +91 9560567598</a> | <a href="mailto:hello@kinetixrevenue.com">hello@kinetixrevenue.com</a> | <a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a></p>
             </div>
             <div class="row">
                 <div class="col-12 col-lg-12"><a href="<?php echo esc_url(home_url('/')); ?>" class="footer-logo" aria-label="Kinetix Revenue"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M20 4H80C88.8366 4 96 11.1634 96 20V80C96 88.8366 88.8366 96 80 96H20C11.1634 96 4 88.8366 4 80V20C4 11.1634 11.1634 4 20 4ZM27 21V79H39V56L60 79H74L48 50L66 32L76 42V18H52L61 27L39 49V21H27Z"/></svg>INETIX</a></div>

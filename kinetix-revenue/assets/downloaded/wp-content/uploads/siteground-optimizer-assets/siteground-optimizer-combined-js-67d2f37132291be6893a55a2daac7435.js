@@ -104,7 +104,7 @@
         "Website: " + websiteVal;
 
       var waUrl = "https://wa.me/919560567598?text=" + encodeURIComponent(brief);
-      var mailUrl = "mailto:reachout.kinetix@gmail.com?subject=" + encodeURIComponent("Free 15-Min Audit - " + nameVal) + "&body=" + encodeURIComponent(brief);
+      var mailUrl = "mailto:hello@kinetixrevenue.com?subject=" + encodeURIComponent("Free 15-Min Audit - " + nameVal) + "&body=" + encodeURIComponent(brief);
 
       form.style.display = "none";
       doneBox.style.display = "block";

@@ -310,7 +310,7 @@ get_header();
           <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/Kinetix_logo_for_light_bg.png" alt="Kinetix Revenue" class="kx-light-logo">
           <h2 class="h3">Ready to scale with Kinetix Revenue?</h2>
           <h3 class="h2 pb-4 fw-semibold"><span>Let&rsquo;s talk</span></h3>
-          <p class="mb-4 kx-cta-meta">WhatsApp: <a href="https://wa.me/919560567598" target="_blank" rel="noopener">+91 9560567598</a> &bull; Email: <a href="mailto:reachout.kinetix@gmail.com">reachout.kinetix@gmail.com</a></p>
+          <p class="mb-4 kx-cta-meta">WhatsApp: <a href="https://wa.me/919560567598" target="_blank" rel="noopener">+91 9560567598</a> &bull; Email: <a href="mailto:hello@kinetixrevenue.com">hello@kinetixrevenue.com</a></p>
           <div class="btn-group">
             <span class="bg-white"></span>
             <a class="cta-btn" href="https://wa.me/919560567598" target="_blank" rel="noopener">

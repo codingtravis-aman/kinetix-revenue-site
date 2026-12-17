@@ -10,7 +10,7 @@ get_header();
           <span class="kx-eyebrow mb-2 d-inline-block">KINETIX REVENUE</span>
           <h1 class="text-white mb-3">Book Free 15-Min Strategy <span>&amp; AI Audit.</span></h1>
           <div class="text-white text-large kx-contact-lead">
-            <p>Select your core service and industry below, or message us directly on WhatsApp (+91 9560567598) or email (reachout.kinetix@gmail.com).</p>
+            <p>Select your core service and industry below, or message us directly on WhatsApp (+91 9560567598) or email (hello@kinetixrevenue.com).</p>
           </div>
         </div>
       </div>
@@ -33,7 +33,7 @@ get_header();
             </div>
             <div class="kx-contact-item">
               <p class="kx-contact-eyebrow">Email Us</p>
-              <a class="kx-contact-link" href="mailto:reachout.kinetix@gmail.com">reachout.kinetix@gmail.com</a>
+              <a class="kx-contact-link" href="mailto:hello@kinetixrevenue.com">hello@kinetixrevenue.com</a>
             </div>
             <div class="kx-contact-item">
               <p class="kx-contact-eyebrow">Target Industries</p>
