@@ -2,6 +2,8 @@ backend:
   name: github
   repo: codingtravis-aman/kinetix-revenue-site
   branch: main
+  base_url: https://kinetix-cms-auth.satishjha844.workers.dev
+  auth_endpoint: auth
 
 # Enable local editing with: npx decap-server
 local_backend: true
