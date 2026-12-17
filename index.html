@@ -3072,34 +3072,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             );
         });
 
-        // 3. Synchronized Content + Image combination reveal on Pipeline Showcase (.kx-pipeline-pair)
+        // 3. Upward Card Reveal on Pipeline Showcase (.kx-pipeline-pair)
         document.querySelectorAll(".kx-pipeline-pair").forEach(function (pair) {
             var content = pair.querySelector(".service-card-left");
             var pics = pair.querySelectorAll(".service-pic");
-            var isMobile = window.innerWidth < 992;
 
             var tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: pair,
-                    start: "top 86%",
+                    start: "top 88%",
                     once: true
                 }
             });
 
+            tl.fromTo(
+                pair,
+                { opacity: 0, y: 68, scale: 0.94 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.72, ease: "power3.out", clearProps: "willChange" },
+                0
+            );
+
             if (content) {
                 tl.fromTo(
                     content,
-                    { opacity: 0, x: isMobile ? 0 : -28, y: isMobile ? 22 : 0 },
-                    { opacity: 1, x: 0, y: 0, duration: 0.65, ease: "power3.out" },
-                    0
+                    { opacity: 0, y: 20 },
+                    { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+                    0.06
                 );
             }
             if (pics.length) {
                 tl.fromTo(
                     pics,
-                    { opacity: 0, x: isMobile ? 0 : 28, y: isMobile ? 22 : 0, scale: 0.94 },
-                    { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.65, ease: "power3.out", stagger: 0.08 },
-                    0
+                    { opacity: 0, y: 24, scale: 0.96 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out", stagger: 0.08 },
+                    0.06
                 );
             }
         });
