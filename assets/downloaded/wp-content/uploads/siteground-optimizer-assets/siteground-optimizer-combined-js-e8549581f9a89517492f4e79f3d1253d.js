@@ -1,214 +1,37 @@
-/* === KINETIX AUDIT & CONTACT MODAL JS === */
+/* === KINETIX LEAD REDIRECT TO CONTACT PAGE === */
 ;(function () {
-  if (window.__kxAuditModalReady) return;
-  window.__kxAuditModalReady = true;
-
-  var SERVICES = [
-    {
-      short: "1. Next-Gen Search (SEO, AEO & GEO)",
-      prob: "Invisible on Google & ChatGPT?",
-      sol: "Rank #1 on Google Search, Maps & AI answers."
-    },
-    {
-      short: "2. Paid Ads (Google, Meta & LinkedIn)",
-      prob: "Wasting budget on low-quality clicks?",
-      sol: "High-intent campaigns built for booked calls."
-    },
-    {
-      short: "3. Analytics & Server-Side Tracking",
-      prob: "Pixels missing 30%+ of your leads?",
-      sol: "GA4 + sGTM + Meta CAPI + Live Looker dashboard."
-    },
-    {
-      short: "4. AI Automation & WhatsApp Agents",
-      prob: "Losing leads after hours?",
-      sol: "Under 5s WhatsApp AI reply & 24/7 booking."
-    },
-    {
-      short: "5. Web & Funnel Development",
-      prob: "Slow website leaking ad traffic?",
-      sol: "Fast mobile-first landing pages & booking funnels."
+  function getContactUrl() {
+    var p = window.location.pathname || "/";
+    if (p.indexOf("/services/") !== -1 || p.indexOf("/blog/") !== -1 || p.indexOf("/guide/") !== -1 || p.indexOf("/work/") !== -1) {
+      return "../contact.html";
     }
-  ];
-
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return "contact.html";
   }
 
-  function buildAuditForm(hostEl, isModal) {
-    var activeIdx = 0;
+  document.addEventListener("click", function (e) {
+    var trigger = e.target && e.target.closest ? e.target.closest("a, button") : null;
+    if (!trigger) return;
+    if (trigger.closest("#kinetix-lead-form")) return;
 
-    hostEl.innerHTML =
-      '<div class="kx-audit-card-shell" role="dialog" aria-modal="' + (isModal ? "true" : "false") + '">' +
-        (isModal ? '<button type="button" class="kx-audit-close" aria-label="Close">&times;</button>' : "") +
-        '<div class="kx-audit-eyebrow">FREE 15-MIN STRATEGY &amp; AI AUDIT</div>' +
-        '<h3 class="kx-audit-title">Let\'s fix your biggest growth leak.</h3>' +
-        '<p class="kx-audit-sub">Pick the service you need and share your contact — we reply in minutes.</p>' +
-        '<form class="kx-simple-form">' +
-          '<span class="kx-svc-label">What do you need help with?</span>' +
-          '<div class="kx-svc-pills">' +
-            SERVICES.map(function (s, idx) {
-              return '<button type="button" class="kx-svc-pill' + (idx === 0 ? " is-active" : "") + '" data-idx="' + idx + '">' + escapeHtml(s.short) + '</button>';
-            }).join("") +
-          '</div>' +
-          '<div class="kx-svc-hint"><strong>' + escapeHtml(SERVICES[0].prob) + '</strong> ' + escapeHtml(SERVICES[0].sol) + '</div>' +
-          '<div class="kx-simple-grid">' +
-            '<input type="text" name="name" class="kx-simple-input" required placeholder="Your Name *">' +
-            '<input type="text" name="contact" class="kx-simple-input" required placeholder="WhatsApp or Email *">' +
-            '<select name="industry" class="kx-simple-select">' +
-              '<option value="Healthcare & Aesthetic Clinics">Healthcare &amp; Aesthetic Clinics</option>' +
-              '<option value="Education & Admissions">Education &amp; Admissions</option>' +
-              '<option value="Real Estate">Real Estate</option>' +
-              '<option value="Home Improvement & Contractors">Home Improvement &amp; Contractors</option>' +
-              '<option value="B2B Tech & Professional Services">B2B Tech &amp; Professional Services</option>' +
-            '</select>' +
-            '<input type="text" name="website" class="kx-simple-input" placeholder="Website URL (optional)">' +
-          '</div>' +
-          '<button type="submit" class="kx-simple-submit">Book Free 15-Min Audit &rarr;</button>' +
-        '</form>' +
-        '<div class="kx-audit-done" style="display:none;"></div>' +
-      '</div>';
+    var href = (trigger.getAttribute("href") || "").trim();
+    var txt = (trigger.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
 
-    var form = hostEl.querySelector(".kx-simple-form");
-    var hintBox = hostEl.querySelector(".kx-svc-hint");
-    var doneBox = hostEl.querySelector(".kx-audit-done");
+    if (/^mailto:/i.test(href) || /^tel:/i.test(href)) return;
 
-    hostEl.querySelectorAll(".kx-svc-pill").forEach(function (pill) {
-      pill.addEventListener("click", function () {
-        hostEl.querySelectorAll(".kx-svc-pill").forEach(function (p) { p.classList.remove("is-active"); });
-        pill.classList.add("is-active");
-        activeIdx = parseInt(pill.getAttribute("data-idx"), 10) || 0;
-        var s = SERVICES[activeIdx];
-        hintBox.innerHTML = "<strong>" + escapeHtml(s.prob) + "</strong> " + escapeHtml(s.sol);
-      });
-    });
+    var isLeadTrigger =
+      trigger.hasAttribute("data-kx-open-audit") ||
+      trigger.id === "audit-btn" ||
+      (/wa\.me\/919560567598/i.test(href) && /book|audit|strategy|architecture|start a project|claim/i.test(txt)) ||
+      (!href && /^(book free audit|book free 15-min|get free 15-min|get custom growth architecture|start a project|claim your audit)/i.test(txt)) ||
+      (href === "#" && /^(book free audit|book free 15-min|get free 15-min|get custom growth architecture|start a project|claim your audit)/i.test(txt));
 
-    form.addEventListener("submit", function (e) {
+    if (isLeadTrigger) {
       e.preventDefault();
-      var nameVal = form.name.value.trim();
-      var contactVal = form.contact.value.trim();
-      var industryVal = form.industry.value;
-      var websiteVal = form.website.value.trim() || "Not shared yet";
-      var serviceVal = SERVICES[activeIdx].short;
-
-      var brief =
-        "Hi Kinetix Revenue, I would like to book a Free 15-Min Strategy & AI Audit:\n" +
-        "Name: " + nameVal + "\n" +
-        "Contact: " + contactVal + "\n" +
-        "Service: " + serviceVal + "\n" +
-        "Industry: " + industryVal + "\n" +
-        "Website: " + websiteVal;
-
-      var waUrl = "https://wa.me/919560567598?text=" + encodeURIComponent(brief);
-      var mailUrl = "mailto:reachout.kinetix@gmail.com?subject=" + encodeURIComponent("Free 15-Min Audit - " + nameVal) + "&body=" + encodeURIComponent(brief);
-
-      form.style.display = "none";
-      doneBox.style.display = "block";
-      doneBox.innerHTML =
-        '<h3 class="kx-audit-title">Thanks, ' + escapeHtml(nameVal) + '!</h3>' +
-        '<p class="kx-audit-sub">Tap below to send your request straight to our team on WhatsApp or Email.</p>' +
-        '<div class="kx-audit-ticket">' +
-          '<div><strong>Service:</strong> ' + escapeHtml(serviceVal) + '</div>' +
-          '<div><strong>Industry:</strong> ' + escapeHtml(industryVal) + '</div>' +
-          '<div><strong>Website:</strong> ' + escapeHtml(websiteVal) + '</div>' +
-        '</div>' +
-        '<div class="kx-audit-actions">' +
-          '<a href="' + waUrl + '" target="_blank" rel="noopener" class="kx-audit-btn-wa">Send on WhatsApp &rarr;</a>' +
-          '<a href="' + mailUrl + '" class="kx-audit-btn-sec">Send via Email</a>' +
-          '<button type="button" class="kx-audit-btn-sec kx-edit-btn">Edit</button>' +
-        '</div>';
-
-      doneBox.querySelector(".kx-edit-btn").addEventListener("click", function () {
-        doneBox.style.display = "none";
-        form.style.display = "block";
-      });
-    });
-  }
-
-  function ensureModal() {
-    var backdrop = document.getElementById("kxAuditModalBackdrop");
-    if (backdrop) return backdrop;
-
-    backdrop = document.createElement("div");
-    backdrop.id = "kxAuditModalBackdrop";
-    backdrop.className = "kx-audit-modal-backdrop";
-    document.body.appendChild(backdrop);
-
-    buildAuditForm(backdrop, true);
-
-    var closeBtn = backdrop.querySelector(".kx-audit-close");
-    function closeModal() {
-      backdrop.classList.remove("is-open");
-      document.documentElement.style.overflow = "";
+      window.location.href = getContactUrl();
     }
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    backdrop.addEventListener("click", function (e) {
-      if (e.target === backdrop) closeModal();
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && backdrop.classList.contains("is-open")) closeModal();
-    });
-
-    return backdrop;
-  }
-
-  window.openKinetixAuditModal = function () {
-    var backdrop = ensureModal();
-    requestAnimationFrame(function () {
-      backdrop.classList.add("is-open");
-      document.documentElement.style.overflow = "hidden";
-    });
-  };
-
-  function shouldInterceptTrigger(el) {
-    if (!el || el.closest("#kxAuditModalBackdrop") || el.closest("#kxInlineAuditHost")) return false;
-    if (el.hasAttribute("data-kx-open-audit")) return true;
-
-    var href = (el.getAttribute("href") || "").trim();
-    var txt = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
-
-    if (/^mailto:/i.test(href) || /^tel:/i.test(href)) return false;
-    if (/^\+?91[\s-]?9560567598$/.test(txt)) return false;
-
-    if (/(^|\/)contact(\.html)?(\?|#|$)/i.test(href)) return true;
-
-    if (/wa\.me\/919560567598/i.test(href)) {
-      if (/book|audit|strategy|architecture|start a project|claim|contact/i.test(txt)) return true;
-      return false;
-    }
-
-    if (/^(book free audit|book free 15-min|get free 15-min|get custom growth architecture|start a project|claim your audit)/i.test(txt)) {
-      return true;
-    }
-
-    return false;
-  }
-
-  function initAll() {
-    var inlineHost = document.getElementById("kxInlineAuditHost");
-    if (inlineHost) buildAuditForm(inlineHost, false);
-
-    document.addEventListener("click", function (e) {
-      var trigger = e.target && e.target.closest ? e.target.closest("a, button") : null;
-      if (!trigger) return;
-      if (shouldInterceptTrigger(trigger)) {
-        e.preventDefault();
-        window.openKinetixAuditModal();
-      }
-    }, true);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAll);
-  } else {
-    initAll();
-  }
+  }, true);
 })();
-/* === END KINETIX AUDIT & CONTACT MODAL JS === */
+/* === END KINETIX LEAD REDIRECT TO CONTACT PAGE === */
 window.cmp_block_inline=true;
 window.cmp_block_unknown=false;
 window.cmp_block_sync=false;
