@@ -5,36 +5,58 @@ Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
 User-agent: Googlebot
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 
 User-agent: GPTBot
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you.html
 Disallow: /assets/downloaded/wp-includes/
 
 Sitemap: https://kinetixrevenue.com/sitemap.xml
