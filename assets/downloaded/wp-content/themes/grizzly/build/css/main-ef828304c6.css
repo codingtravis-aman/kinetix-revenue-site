@@ -6186,7 +6186,7 @@ body {
     22%, 100% {
         background: rgba(255, 255, 255, 0.04);
         border-color: rgba(255, 255, 255, 0.1);
-        color: rgba(255, 255, 255, 0.62);
+        color: rgba(255, 255, 255, 0.75);
         box-shadow: none;
         transform: translateX(0);
     }
@@ -6271,7 +6271,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: rgba(255, 255, 255, 0.52);
+    color: rgba(255, 255, 255, 0.75);
     font-size: 1.05rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -7245,7 +7245,7 @@ body.blog .latest-post-grid-block {
     width: 100%;
 }
 .kx-audit-input::placeholder {
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.75);
 }
 .kx-audit-input:focus,
 .kx-audit-select:focus {
@@ -8032,7 +8032,7 @@ body.blog .latest-post-grid-block {
     align-items: center;
     justify-content: space-between;
     font-size: 0.62rem;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.75);
 }
 .kx-win-card--cream .kx-win-chrome {
     background: rgba(15, 23, 42, 0.06);
@@ -9814,3 +9814,9 @@ html {
     white-space: normal;
   }
 }
+
+/* WCAG AA Contrast Enhancements */
+input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.68) !important; opacity: 1; }
+.footer .copyright, .footer-copyright p, .footer .wp-google-based { color: rgba(255, 255, 255, 0.78) !important; }
+.footer .menu a, .footer .contact-info a { color: rgba(255, 255, 255, 0.88) !important; }
+.footer .menu a:hover, .footer .contact-info a:hover, .footer-copyright a:hover { color: #eeff04 !important; }

@@ -4,18 +4,37 @@
   // 1. Pass footer #audit-url to contact.html & track intent
   var auditBtn = document.getElementById('audit-btn');
   var auditUrlInput = document.getElementById('audit-url');
+  var auditUrlError = document.getElementById('audit-url-error');
   if (auditBtn && auditUrlInput) {
+    auditUrlInput.addEventListener('input', function () {
+      if (auditUrlError) auditUrlError.style.display = 'none';
+    });
     auditBtn.addEventListener('click', function (e) {
       var val = (auditUrlInput.value || '').trim();
       if (val) {
+        var norm = /^https?:\/\//i.test(val) ? val : 'https://' + val;
+        var valid = false;
+        try {
+          var u = new URL(norm);
+          valid = /^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(u.hostname);
+        } catch (err) { valid = false; }
+        if (!valid) {
+          e.preventDefault();
+          if (auditUrlError) {
+            auditUrlError.textContent = 'Please enter a valid website URL (e.g. yourcompany.com).';
+            auditUrlError.style.display = 'block';
+          }
+          auditUrlInput.focus();
+          return;
+        }
         e.preventDefault();
         window.dataLayer.push({
           event: 'footer_audit_url_submit',
-          audit_url: val,
+          audit_url: norm,
           page_path: window.location.pathname
         });
         var sep = auditBtn.href.indexOf('?') === -1 ? '?' : '&';
-        window.location.href = auditBtn.href + sep + 'url=' + encodeURIComponent(val);
+        window.location.href = auditBtn.href + sep + 'url=' + encodeURIComponent(norm);
       }
     });
   }
