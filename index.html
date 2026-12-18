@@ -166,8 +166,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             margin: 0;
             padding: 0;
             border: 0;
-            line-height: 0;
-            vertical-align: middle
+            line-height: 0
         }
 
         .wp-gr i {
@@ -1253,9 +1252,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             --shift: var(--slider-btn-offset);
             --radius: calc(var(--slider-btn-out) + var(--offset));
             -webkit-mask: var(--slider-bite, radial-gradient(circle var(--radius) at calc(0% - var(--shift)) 50%, transparent 0, transparent calc(var(--radius) - var(--alpha)), #000 calc(var(--radius) + var(--alpha))), radial-gradient(circle var(--radius) at calc(100% + var(--shift)) 50%, transparent 0, transparent calc(var(--radius) - var(--alpha)), #000 calc(var(--radius) + var(--alpha))), linear-gradient(#000 0 0));
+            mask: var(--slider-bite, radial-gradient(circle var(--radius) at calc(0% - var(--shift)) 50%, transparent 0, transparent calc(var(--radius) - var(--alpha)), #000 calc(var(--radius) + var(--alpha))), radial-gradient(circle var(--radius) at calc(100% + var(--shift)) 50%, transparent 0, transparent calc(var(--radius) - var(--alpha)), #000 calc(var(--radius) + var(--alpha))), linear-gradient(#000 0 0));
             -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
             -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
             -webkit-mask-composite: source-in, source-in;
+            mask-composite: intersect, intersect;
             margin: 0 var(--slider-offset, 0)
         }
 
