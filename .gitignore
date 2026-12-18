@@ -5,5 +5,6 @@ kinetix-revenue.zip
 kinetix-revenue/
 scripts/
 scratch_*.py
+pseo/
 .DS_Store
 Thumbs.db
