@@ -75,3 +75,62 @@
     });
   });
 })();
+
+// 6. Smooth Page Transitions + Hover Prefetch for Internal Navigation
+(function () {
+  var prefetched = {};
+  function prefetchUrl(href) {
+    if (!href || prefetched[href]) return;
+    prefetched[href] = true;
+    var link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'document';
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
+  function getInternalNavLink(target) {
+    var a = target && target.closest ? target.closest('a[href]') : null;
+    if (!a) return null;
+    if (a.target === '_blank' || a.hasAttribute('download')) return null;
+    var raw = a.getAttribute('href') || '';
+    if (!raw || raw.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(raw)) return null;
+    try {
+      var u = new URL(a.href, window.location.href);
+      if (u.origin !== window.location.origin) return null;
+      if (u.pathname === window.location.pathname && u.search === window.location.search && u.hash) return null;
+      return u.href;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  document.addEventListener('pointerenter', function (e) {
+    var href = getInternalNavLink(e.target);
+    if (href) prefetchUrl(href);
+  }, true);
+
+  document.addEventListener('touchstart', function (e) {
+    var href = getInternalNavLink(e.target);
+    if (href) prefetchUrl(href);
+  }, { passive: true, capture: true });
+
+  // Fallback smooth fade for browsers without CSS @view-transition
+  var supportsVT = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('view-transition-name', 'root');
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!supportsVT && !reducedMotion) {
+    window.addEventListener('pageshow', function () {
+      document.documentElement.style.opacity = '1';
+      document.documentElement.style.transition = 'opacity 180ms ease';
+    });
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      var href = getInternalNavLink(e.target);
+      if (!href) return;
+      e.preventDefault();
+      document.documentElement.style.transition = 'opacity 150ms ease';
+      document.documentElement.style.opacity = '0';
+      setTimeout(function () { window.location.href = href; }, 150);
+    });
+  }
+})();
