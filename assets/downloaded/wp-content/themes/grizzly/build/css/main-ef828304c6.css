@@ -9798,3 +9798,19 @@ html {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* === Fix Project Card .btn-line-style Width & Mobile Positioning === */
+.project-items .project-item .project-content .project-content-inner .project-detail .btn-line-style {
+  max-width: none;
+  white-space: nowrap;
+  line-height: 1.25;
+  padding: 6px 0;
+}
+
+@media (max-width: 575.98px) {
+  .project-items .project-item .project-content .project-content-inner .project-detail .btn-line-style {
+    position: static;
+    margin-top: 1.25rem;
+    white-space: normal;
+  }
+}
