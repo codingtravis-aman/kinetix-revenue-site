@@ -2129,39 +2129,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Card 1: Built on Real Delivery Experience -->
 <div class="col-12 col-md-6 col-lg-6 kx-bento-item">
 <div class="kx-bento-inner kx-bento-card kx-bg-emerald">
-<div class="kx-bento-visual kx-exp-stage">
-<div class="kx-mini-card kx-mc-1">
-<div class="kx-dots"><i></i><i></i><i></i></div>
-<div class="kx-skel-bar"></div>
-<div class="kx-skel-line"></div>
-<span>Meta</span>
+<style>
+.kx-exp-hub{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:18px 16px;gap:12px}
+.kx-exp-hub::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(238,255,4,.11),transparent 58%);pointer-events:none}
+.kx-exp-line{position:absolute;left:10%;right:10%;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(238,255,4,.35),rgba(255,255,255,.15),rgba(238,255,4,.35),transparent);transform:translateY(-50%);overflow:hidden;z-index:1}
+.kx-exp-line::after{content:"";position:absolute;top:-1px;left:-25%;width:25%;height:3px;background:linear-gradient(90deg,transparent,#eeff04,transparent);animation:kxExpFlow 3.4s ease-in-out infinite}
+.kx-exp-col{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;flex:1;max-width:155px}
+.kx-exp-tile{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;background:rgba(7,20,13,.8);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(8px);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;animation:kxExpFloat 5.2s ease-in-out infinite,kxExpGlow 8s ease-in-out infinite}
+.kx-exp-tile:hover{transform:translateY(-4px) scale(1.03)!important;border-color:rgba(238,255,4,.65)!important;box-shadow:0 8px 22px rgba(238,255,4,.14)!important}
+.kx-exp-t1{animation-delay:0s,0s}
+.kx-exp-t2{animation-delay:.9s,2s}
+.kx-exp-t3{animation-delay:.45s,4s}
+.kx-exp-t4{animation-delay:1.35s,6s}
+.kx-exp-ico{flex-shrink:0;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:rgba(238,255,4,.12);color:#eeff04;border:1px solid rgba(238,255,4,.3)}
+.kx-exp-txt{display:flex;flex-direction:column;min-width:0}
+.kx-exp-txt strong{color:#fff;font-size:.82rem;line-height:1.15;white-space:nowrap}
+.kx-exp-txt small{color:rgba(255,255,255,.6);font-size:.67rem;line-height:1.25;white-space:nowrap}
+.kx-exp-core{position:relative;z-index:3;flex-shrink:0;width:82px;height:82px;border-radius:20px;background:linear-gradient(155deg,#10291b,#07140d);border:1.5px solid rgba(238,255,4,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 32px rgba(238,255,4,.18)}
+.kx-exp-core::before{content:"";position:absolute;inset:-9px;border-radius:26px;border:1px solid rgba(238,255,4,.28);animation:kxExpRing 2.8s ease-out infinite}
+.kx-exp-core span{font-size:1.7rem;font-weight:900;font-style:italic;line-height:1;color:#eeff04;letter-spacing:-.04em}
+.kx-exp-core small{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:4px;font-weight:700}
+@keyframes kxExpFlow{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(500%);opacity:0}}
+@keyframes kxExpFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes kxExpGlow{0%,100%{border-color:rgba(255,255,255,.11);box-shadow:none}10%,24%{border-color:rgba(238,255,4,.58);box-shadow:0 0 18px rgba(238,255,4,.16)}}
+@keyframes kxExpRing{0%{transform:scale(.92);opacity:.75}100%{transform:scale(1.22);opacity:0}}
+@media (max-width:480px){.kx-exp-hub{gap:8px;padding:14px 10px}.kx-exp-core{width:64px;height:64px}.kx-exp-core span{font-size:1.35rem}.kx-exp-tile{padding:8px 8px;gap:6px}.kx-exp-txt strong{font-size:.74rem}.kx-exp-txt small{font-size:.6rem}}
+@media (prefers-reduced-motion:reduce){.kx-exp-line::after,.kx-exp-tile,.kx-exp-core::before{animation:none!important}}
+</style>
+<div class="kx-bento-visual kx-exp-stage kx-exp-hub">
+<div aria-hidden="true" class="kx-exp-line"></div>
+<div class="kx-exp-col">
+<div class="kx-exp-tile kx-exp-t1"><span class="kx-exp-ico"><svg aria-hidden="true" fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><path d="M6.9 6.5c-2.6 0-4.9 2.4-4.9 5.5 0 3 1.9 5.5 4.3 5.5 1.9 0 3.3-1.4 5.7-5.5 2.4 4.1 3.8 5.5 5.7 5.5 2.4 0 4.3-2.5 4.3-5.5 0-3.1-2.3-5.5-4.9-5.5-1.8 0-3.3 1.2-5.1 4-1.8-2.8-3.3-4-5.1-4Z"></path></svg></span><div class="kx-exp-txt"><strong>Meta Ads</strong><small>Paid social + CAPI</small></div></div>
+<div class="kx-exp-tile kx-exp-t2"><span class="kx-exp-ico"><svg aria-hidden="true" fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><path d="M4.2 18.6a2.6 2.6 0 0 1-1-3.5L9.7 3.8a2.6 2.6 0 0 1 4.5 2.6L7.7 17.7a2.6 2.6 0 0 1-3.5.9Zm11.1-12.2 5.5 9.5a2.6 2.6 0 1 1-4.5 2.6l-5.5-9.5a2.6 2.6 0 1 1 4.5-2.6Z"></path><circle cx="6.2" cy="18.2" r="2.6"></circle></svg></span><div class="kx-exp-txt"><strong>Google Ads</strong><small>Search + PMax</small></div></div>
 </div>
-<div class="kx-mini-card kx-mc-2">
-<div class="kx-dots"><i></i><i></i><i></i></div>
-<div class="kx-skel-bar kx-skel-g"></div>
-<div class="kx-skel-cols"><i></i><i></i><i></i></div>
-<span>Google</span>
-</div>
-<div class="kx-mini-card kx-mc-center">
-<span class="kx-10plus">KR</span>
-</div>
-<div class="kx-mini-card kx-mc-3">
-<div class="kx-dots"><i></i><i></i><i></i></div>
-<div class="kx-skel-bar kx-skel-y"></div>
-<div class="kx-skel-line"></div>
-<span>sGTM</span>
-</div>
-<div class="kx-mini-card kx-mc-4">
-<div class="kx-dots"><i></i><i></i><i></i></div>
-<div class="kx-skel-cols"><i></i><i></i></div>
-<div class="kx-skel-pill"></div>
-<span>n8n</span>
+<div class="kx-exp-core"><span>KR</span><small>Direct</small></div>
+<div class="kx-exp-col">
+<div class="kx-exp-tile kx-exp-t3"><span class="kx-exp-ico"><svg aria-hidden="true" fill="currentColor" height="15" viewbox="0 0 24 24" width="15"><path d="M12.8 2.4a1.9 1.9 0 0 0-2.6 0L2.4 10.2a1.9 1.9 0 0 0 0 2.6l7.8 7.8a1.9 1.9 0 0 0 2.6 0l7.8-7.8a1.9 1.9 0 0 0 0-2.6l-7.8-7.8Zm-1.3 14.2a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z"></path></svg></span><div class="kx-exp-txt"><strong>sGTM &amp; GA4</strong><small>CRM signal sync</small></div></div>
+<div class="kx-exp-tile kx-exp-t4"><span class="kx-exp-ico"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><circle cx="5" cy="12" r="2.3"></circle><circle cx="19" cy="7" r="2.3"></circle><circle cx="19" cy="17" r="2.3"></circle><path d="M7.3 11.2 16.7 7.8M7.3 12.8l9.4 3.4"></path></svg></span><div class="kx-exp-txt"><strong>n8n &amp; SEO</strong><small>Automation + GEO</small></div></div>
 </div>
 </div>
 <div class="content-grid-box">
 <h3 class="h5 fw-bold text-white">Built on Real Delivery Experience</h3>
 <div class="text-white">
-<p>Built on real delivery experience: our specialists have run Meta, Google and LinkedIn campaigns, tracking and automation across many businesses, now delivered directly by Kinetix.</p>
+<p>Our specialists have run Meta, Google and LinkedIn campaigns, server-side tracking, SEO and automation across many businesses—previously through partner agencies, now delivered directly by Kinetix Revenue.</p>
 </div>
 </div>
 </div>
