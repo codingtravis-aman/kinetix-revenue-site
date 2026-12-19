@@ -2179,37 +2179,59 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Card 2: Data-First Build -->
 <div class="col-12 col-md-6 col-lg-6 kx-bento-item">
 <div class="kx-bento-inner kx-bento-card kx-bg-emerald-subtle">
-<div class="kx-bento-visual kx-proj-stage">
-<div class="kx-proj-pill">Data-First Build</div>
-<div class="kx-proj-row"><div class="kx-proj-track">
-<div class="kx-proj-mini-site"><div class="kx-proj-mini-hero kx-proj-mini-hero--indigo"></div><small>01 Search</small><strong>GEO + AEO Citation Stack</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--light"><div class="kx-proj-mini-hero kx-proj-mini-hero--amber"></div><small>Healthcare</small><strong>Aesthetic Clinic Funnel</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--emerald"><div class="kx-proj-mini-hero"></div><small>03 sGTM</small><strong>Server-Side Meta CAPI</strong></div>
-<div class="kx-proj-mini-site"><div class="kx-proj-mini-hero kx-proj-mini-hero--cream"></div><small>04 n8n AI</small><strong>Sub-5s WhatsApp Agent</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--light"><div class="kx-proj-mini-hero kx-proj-mini-hero--indigo"></div><small>Education</small><strong>Admissions Booking Flow</strong></div>
-<div class="kx-proj-mini-site"><div class="kx-proj-mini-hero kx-proj-mini-hero--indigo"></div><small>01 Search</small><strong>GEO + AEO Citation Stack</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--light"><div class="kx-proj-mini-hero kx-proj-mini-hero--amber"></div><small>Healthcare</small><strong>Aesthetic Clinic Funnel</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--emerald"><div class="kx-proj-mini-hero"></div><small>03 sGTM</small><strong>Server-Side Meta CAPI</strong></div>
-<div class="kx-proj-mini-site"><div class="kx-proj-mini-hero kx-proj-mini-hero--cream"></div><small>04 n8n AI</small><strong>Sub-5s WhatsApp Agent</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--light"><div class="kx-proj-mini-hero kx-proj-mini-hero--indigo"></div><small>Education</small><strong>Admissions Booking Flow</strong></div>
-</div></div>
-<div class="kx-proj-row kx-proj-row-rev"><div class="kx-proj-track">
-<div class="kx-proj-mini-site kx-proj-mini-site--light"><div class="kx-proj-mini-hero kx-proj-mini-hero--amber"></div><small>Real Estate</small><strong>Site Visit Funnel</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--emerald"><div class="kx-proj-mini-hero"></div><small>02 Paid Ads</small><strong>7-Platform Intent Ads</strong></div>
-<div class="kx-proj-mini-site"><div class="kx-proj-mini-hero kx-proj-mini-hero--indigo"></div><small>Contractors</small><strong>Home Imp. CRM Sync</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--light"><div class="kx-proj-mini-hero kx-proj-mini-hero--cream"></div><small>B2B Tech</small><strong>LinkedIn + AI Search</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--emerald"><div class="kx-proj-mini-hero kx-proj-mini-hero--amber"></div><small>05 Funnels</small><strong>Mobile-First Speed</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--light"><div class="kx-proj-mini-hero kx-proj-mini-hero--amber"></div><small>Real Estate</small><strong>Site Visit Funnel</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--emerald"><div class="kx-proj-mini-hero"></div><small>02 Paid Ads</small><strong>7-Platform Intent Ads</strong></div>
-<div class="kx-proj-mini-site"><div class="kx-proj-mini-hero kx-proj-mini-hero--indigo"></div><small>Contractors</small><strong>Home Imp. CRM Sync</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--light"><div class="kx-proj-mini-hero kx-proj-mini-hero--cream"></div><small>B2B Tech</small><strong>LinkedIn + AI Search</strong></div>
-<div class="kx-proj-mini-site kx-proj-mini-site--emerald"><div class="kx-proj-mini-hero kx-proj-mini-hero--amber"></div><small>05 Funnels</small><strong>Mobile-First Speed</strong></div>
-</div></div>
+<style>
+.kx-df-stage{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:18px 18px}
+.kx-df-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(238,255,4,.09),transparent 62%);pointer-events:none}
+.kx-df-panel{position:relative;z-index:2;width:100%;max-width:340px;padding:14px 16px;border-radius:16px;background:rgba(7,20,13,.84);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .28s ease,border-color .28s ease}
+.kx-df-panel:hover{transform:translateY(-3px);border-color:rgba(238,255,4,.45)}
+.kx-df-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kx-df-status{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.kx-df-dot{width:7px;height:7px;border-radius:50%;background:#eeff04;box-shadow:0 0 10px rgba(238,255,4,.8);animation:kxDfBlink 1.8s ease-in-out infinite}
+.kx-df-badge{font-size:.64rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#eeff04;background:rgba(238,255,4,.1);border:1px solid rgba(238,255,4,.28);padding:2px 8px;border-radius:999px}
+.kx-df-bars{height:76px;display:flex;align-items:flex-end;gap:8px;padding:8px 6px 0;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.kx-df-bar{flex:1;height:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,rgba(238,255,4,.85),rgba(34,155,89,.45));transform-origin:bottom;animation:kxDfBar 2.8s ease-in-out infinite}
+.kx-df-bar:nth-child(1){animation-delay:0s;opacity:.55}
+.kx-df-bar:nth-child(2){animation-delay:.25s;opacity:.68}
+.kx-df-bar:nth-child(3){animation-delay:.5s;opacity:.62}
+.kx-df-bar:nth-child(4){animation-delay:.75s;opacity:.82}
+.kx-df-bar:nth-child(5){animation-delay:1s;opacity:.72}
+.kx-df-bar:nth-child(6){animation-delay:1.25s;opacity:.92}
+.kx-df-bar:nth-child(7){animation-delay:1.5s;opacity:1}
+.kx-df-chips{display:flex;flex-wrap:wrap;gap:6px}
+.kx-df-chip{flex:1;min-width:86px;text-align:center;font-size:.68rem;font-weight:600;color:rgba(255,255,255,.84);padding:5px 7px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);animation:kxDfChip 6s ease-in-out infinite}
+.kx-df-chip:nth-child(2){animation-delay:2s}
+.kx-df-chip:nth-child(3){animation-delay:4s}
+@keyframes kxDfBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.82)}}
+@keyframes kxDfBar{0%,100%{transform:scaleY(.38)}50%{transform:scaleY(.96)}}
+@keyframes kxDfChip{0%,100%{border-color:rgba(255,255,255,.09);color:rgba(255,255,255,.8)}12%,28%{border-color:rgba(238,255,4,.55);color:#eeff04;box-shadow:0 0 12px rgba(238,255,4,.14)}}
+@media (prefers-reduced-motion:reduce){.kx-df-dot,.kx-df-bar,.kx-df-chip{animation:none!important}.kx-df-bar{transform:scaleY(.7)}}
+</style>
+<div class="kx-bento-visual kx-proj-stage kx-df-stage">
+<div class="kx-df-panel">
+<div class="kx-df-head">
+<span class="kx-df-status"><span class="kx-df-dot"></span>Data-First Build</span>
+<span class="kx-df-badge">Custom</span>
+</div>
+<div aria-hidden="true" class="kx-df-bars">
+<span class="kx-df-bar"></span>
+<span class="kx-df-bar"></span>
+<span class="kx-df-bar"></span>
+<span class="kx-df-bar"></span>
+<span class="kx-df-bar"></span>
+<span class="kx-df-bar"></span>
+<span class="kx-df-bar"></span>
+</div>
+<div class="kx-df-chips">
+<span class="kx-df-chip">Your Numbers</span>
+<span class="kx-df-chip">Clean Tracking</span>
+<span class="kx-df-chip">Pipeline Goals</span>
+</div>
+</div>
 </div>
 <div class="content-grid-box">
 <h3 class="h5 fw-bold text-white">Data-First, Not Template-First</h3>
 <div class="text-white">
-<p>Data-first, not template-first: every engagement starts with your numbers, your tracking and your goals.</p>
+<p>Every engagement starts with your numbers, your tracking setup, and your revenue goals—so we build the funnel, ads, and reporting around what actually moves pipeline.</p>
 </div>
 </div>
 </div>
