@@ -1,37 +1,52 @@
 # Kinetix Revenue
 
-> Kinetix Revenue is a revenue and AI growth agency serving businesses in the USA, UK, and UAE. We engineer integrated acquisition, tracking, and conversion pipelines built around Next-Gen Search (SEO/GEO), Performance Marketing, AI Automation, and Web & Funnel Development.
+> Kinetix Revenue is a B2B growth and revenue systems agency serving businesses in the USA, UK, and UAE. We engineer integrated acquisition, tracking, and conversion pipelines built around Next-Gen Search (SEO/AEO/GEO), Performance Marketing, Analytics & Server-Side Tracking, AI Automation, and Web & Funnel Development.
 
 - Website: https://kinetixrevenue.com/
-- Phone / WhatsApp: 9560567598 (https://wa.me/919560567598)
+- Phone / WhatsApp: +91 9560567598 (https://wa.me/919560567598)
 - Email: hello@kinetixrevenue.com
 - Target Regions: USA, UK, UAE
-- Experience: Specialists with hands-on Meta, Google, LinkedIn, tracking, SEO, and automation experience, delivered directly by Kinetix Revenue
 - Delivery Model: 100% client-owned ad accounts, analytics containers, code, and n8n workflows
 
 ## Core Services
 
-- [Next-Gen Search (SEO, AEO & GEO)](https://kinetixrevenue.com/services/next-gen-search.html): Technical SEO, local maps visibility, Answer Engine Optimisation (AEO), and Generative Engine Optimisation (GEO) so buyers find and cite your business on Google, ChatGPT, and Perplexity.
-- [Performance Marketing (Paid Ads)](https://kinetixrevenue.com/services/performance-marketing.html): Paid search and paid social across Google, Meta, YouTube, LinkedIn, TikTok, and Bing optimized for verified booked calls and revenue.
-- [AI Automation & WhatsApp Agents](https://kinetixrevenue.com/services/ai-automation.html): Sub-5-second 24/7 AI lead response, qualification, live calendar booking, and CRM sync built on self-owned n8n workflows.
-- [Web & Funnel Development](https://kinetixrevenue.com/services/web-funnel-development.html): Fast mobile-first landing pages, booking funnels, and AI-ready websites built with semantic HTML and Schema.org JSON-LD.
-- [Analytics & Server-Side Tracking](https://kinetixrevenue.com/services/analytics-tracking.html): GA4, Server-Side GTM, Meta CAPI deduplication, Offline CRM Conversion Sync, and Looker Studio profit dashboards.
+- [Next-Gen Search (SEO, AEO & GEO)](https://kinetixrevenue.com/services/next-gen-search): Technical SEO, local maps visibility, Answer Engine Optimisation (AEO), and Generative Engine Optimisation (GEO) for Google, ChatGPT, and Perplexity.
+- [Performance Marketing (Paid Ads)](https://kinetixrevenue.com/services/performance-marketing): Paid search and paid social across Google, Meta, YouTube, LinkedIn, TikTok, and Bing optimized for verified booked calls and revenue.
+- [Analytics & Server-Side Tracking](https://kinetixrevenue.com/services/analytics-tracking): GA4, Server-Side GTM, Meta CAPI deduplication, Offline CRM Conversion Sync, and Looker Studio profit dashboards.
+- [AI Automation & WhatsApp Agents](https://kinetixrevenue.com/services/ai-automation): Sub-5-second 24/7 AI lead response, qualification, live calendar booking, and CRM sync built on self-owned n8n workflows.
+- [Web & Funnel Development](https://kinetixrevenue.com/services/web-funnel-development): Fast mobile-first landing pages, booking funnels, and AI-ready websites built with semantic HTML and Schema.org JSON-LD.
 
-## Regional City Landing Pages (USA, UK, UAE)
+## Regional Landing Pages (USA, UK, UAE)
 
-- [Dubai Growth Agency (UAE)](https://kinetixrevenue.com/dubai-growth-agency.html): Google Ads, WhatsApp AI automation, and GEO agency in Dubai for healthcare clinics and real estate teams.
-- [London Growth Agency (UK)](https://kinetixrevenue.com/london-growth-agency.html): B2B performance marketing, generative engine optimization (GEO), and AI automation agency in London.
-- [Austin Growth Agency (USA)](https://kinetixrevenue.com/austin-growth-agency.html): B2B growth, AI automation, and GEO SEO agency in Austin, TX for tech and service companies.
+- [USA GEO & AEO Agency](https://kinetixrevenue.com/usa/geo-aeo-agency-usa)
+- [USA B2B Paid Ads Agency](https://kinetixrevenue.com/usa/b2b-paid-ads-agency-usa)
+- [Austin Growth Agency (USA)](https://kinetixrevenue.com/austin-growth-agency)
+- [UK GEO & AEO Agency (London)](https://kinetixrevenue.com/uk/geo-aeo-agency-london)
+- [UK B2B PPC & Paid Ads Agency](https://kinetixrevenue.com/uk/ppc-paid-ads-agency-uk)
+- [London Growth Agency (UK)](https://kinetixrevenue.com/london-growth-agency)
+- [UAE GEO & SEO Agency (Dubai)](https://kinetixrevenue.com/uae/geo-seo-agency-dubai)
+- [UAE Google & Meta Ads Agency (Dubai)](https://kinetixrevenue.com/uae/google-meta-ads-agency-dubai)
+- [Dubai Growth Agency (UAE)](https://kinetixrevenue.com/dubai-growth-agency)
 
-## Main Pages & Guides
+## Main Pages
 
 - [Home](https://kinetixrevenue.com/)
-- [Our Work & Industry Blueprints](https://kinetixrevenue.com/work/index.html)
-- [About Kinetix Revenue](https://kinetixrevenue.com/about.html)
-- [AI Revenue Ops](https://kinetixrevenue.com/ai-excellence.html)
-- [Free 15-Min Strategy & AI Audit](https://kinetixrevenue.com/ai-website-audit.html)
-- [Answer Engine Optimisation (AEO) Guide](https://kinetixrevenue.com/tools.html)
-- [Technical SEO Checklist for AI Search](https://kinetixrevenue.com/blog/technical-seo-checklist.html)
-- [Insights & Playbooks](https://kinetixrevenue.com/blog/index.html)
-- [Packages & Pricing](https://kinetixrevenue.com/pricing.html): Monthly growth packages ($399-$1,299/mo) and standalone services.
-- [Contact & Book Free Audit](https://kinetixrevenue.com/contact.html)
+- [Our Work & Industry Blueprints](https://kinetixrevenue.com/work/)
+- [About Kinetix Revenue](https://kinetixrevenue.com/about)
+- [Packages & Pricing](https://kinetixrevenue.com/pricing)
+- [Tools & AEO Guide](https://kinetixrevenue.com/tools)
+- [Contact & Book Free Audit](https://kinetixrevenue.com/contact)
+- [Privacy Policy](https://kinetixrevenue.com/privacy-policy)
+- [Terms](https://kinetixrevenue.com/terms)
+
+## Insights & Playbooks
+
+- [Insights & Playbooks Index](https://kinetixrevenue.com/blog/)
+- [Technical SEO Checklist for AI Search](https://kinetixrevenue.com/blog/technical-seo-checklist)
+- [How to Create llms.txt](https://kinetixrevenue.com/blog/how-to-create-llms-txt)
+- [GEO vs AEO vs SEO](https://kinetixrevenue.com/blog/geo-vs-aeo-vs-seo)
+- [Connected Graph Schema Guide](https://kinetixrevenue.com/blog/connected-graph-schema-guide)
+- [Server-Side Tracking & CAPI](https://kinetixrevenue.com/blog/server-side-tracking-capi)
+- [WhatsApp AI Booking with n8n](https://kinetixrevenue.com/blog/whatsapp-ai-booking-n8n)
+- [Omnichannel Paid Ads Stack](https://kinetixrevenue.com/blog/omnichannel-paid-ads-stack)
+- [High-Speed Booking Funnels](https://kinetixrevenue.com/blog/high-speed-booking-funnels)
