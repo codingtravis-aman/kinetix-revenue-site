@@ -41,7 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
     </style>
 <link as="image" fetchpriority="high" href="./assets/images/cards/hero_lion_bg.webp" rel="preload"/>
-<link href="./assets/downloaded/wp-content/uploads/siteground-optimizer-assets/siteground-optimizer-combined-css-9764a231ed386fa09f6f1aea3ee1ba1d.css" id="siteground-optimizer-combined-css-9764a231ed386fa09f6f1aea3ee1ba1d" media="all" rel="stylesheet"/>
+<link as="style" href="./assets/downloaded/wp-content/uploads/siteground-optimizer-assets/siteground-optimizer-combined-css-9764a231ed386fa09f6f1aea3ee1ba1d.css" id="siteground-optimizer-combined-css-9764a231ed386fa09f6f1aea3ee1ba1d" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/><noscript><link href="./assets/downloaded/wp-content/uploads/siteground-optimizer-assets/siteground-optimizer-combined-css-9764a231ed386fa09f6f1aea3ee1ba1d.css" media="all" rel="stylesheet"/></noscript>
 <meta content="B2B growth agency for USA, UK &amp; UAE: GEO/AEO search, Google &amp; Meta Ads, server-side tracking, and WhatsApp AI booking. Book a free 15-min audit." name="description"/>
 <link href="https://kinetixrevenue.com/" rel="canonical"/>
 <meta content="en_GB" property="og:locale"/>
@@ -64,6 +64,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="//cdn.iubenda.com" rel="dns-prefetch"/>
 <link href="//unpkg.com" rel="dns-prefetch"/>
 <link href="//www.google.com" rel="dns-prefetch"/>
+<link as="style" href="./assets/downloaded/wp-content/themes/grizzly/build/css/main-ef828304c6.css" rel="preload"/>
 <link href="./assets/downloaded/wp-content/themes/grizzly/build/css/main-ef828304c6.css" id="kinetix-main-css" media="all" rel="stylesheet"/>
 <script class="_iub_cs_skip" defer="" id="iubenda-head-inline-scripts-0" type="text/javascript"> var _iub = _iub || [];
         _iub.csConfiguration = { "askConsentAtCookiePolicyUpdate": true, "perPurposeConsent": true, "siteId": 3660671, "cookiePolicyId": 59066399, "i18n": { "en-GB": { "banner": { "customize_button_caption": "Learn More" } } }, "banner": { "acceptButtonCaptionColor": "#000000", "acceptButtonColor": "#EEFF04", "acceptButtonDisplay": true, "closeButtonDisplay": false, "customizeButtonDisplay": true, "fontSizeBody": "16px", "logo": null, "position": "float-bottom-right", "rejectButtonDisplay": true, "showTitle": false } };
@@ -1760,7 +1761,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="alternate" hreflang="en-GB" href="https://kinetixrevenue.com/london-growth-agency"/>
 <link rel="alternate" hreflang="en-AE" href="https://kinetixrevenue.com/dubai-growth-agency"/>
 <link rel="alternate" hreflang="x-default" href="https://kinetixrevenue.com/"/>
-<script defer src="https://www.rampify.dev/tracker.js" data-site-id="342f5806-62c0-4d87-9698-85a8981d98c6"></script>
+<script>(function(){var loaded=false;function load(){if(loaded)return;loaded=true;var s=document.createElement("script");s.src="https://www.rampify.dev/tracker.js";s.setAttribute("data-site-id","342f5806-62c0-4d87-9698-85a8981d98c6");s.defer=true;document.head.appendChild(s);}function sched(){if("requestIdleCallback"in window){requestIdleCallback(load,{timeout:2500});}else{setTimeout(load,2500);}}if(document.readyState==="complete"){sched();}else{window.addEventListener("load",sched,{once:true});}})();</script>
 <style id="kx-a11y-contrast">.text-white-50{color:rgba(255,255,255,0.78)!important}.footer p,.footer a{color:rgba(255,255,255,0.82)}::placeholder{color:rgba(255,255,255,0.68)!important;opacity:1}.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}</style>
 </head>
 <body class="home wp-singular page-template-default page page-id-8 custom-background wp-custom-logo wp-theme-grizzly">
@@ -2914,8 +2915,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             const q = window._riveQueue.splice(0);
                             q.forEach((opts) => {
                                 try {
-                                    if (opts && opts.layout && typeof opts.layout.copyWith !== 'function' && window.rive.Layout) {
-                                        opts.layout = new window.rive.Layout(opts.layout);
+                                    if (opts) {
+                                        if (opts.artboard && /^(gradient-0[123]|pasted)$/.test(opts.artboard)) {
+                                            opts.artboard = 'BackroundGlow_AB';
+                                        }
+                                        if (typeof opts.onLoadError !== 'function') {
+                                            opts.onLoadError = function () {};
+                                        }
+                                        if (opts.layout && typeof opts.layout.copyWith !== 'function' && window.rive.Layout) {
+                                            opts.layout = new window.rive.Layout(opts.layout);
+                                        }
                                     }
                                     new window.rive.Rive(opts);
                                 } catch (e) {}
