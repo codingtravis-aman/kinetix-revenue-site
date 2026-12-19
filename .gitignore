@@ -8,3 +8,4 @@ scratch_*.py
 pseo/
 .DS_Store
 Thumbs.db
+.vscode/
