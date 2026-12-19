@@ -2207,13 +2207,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Card 3: How We Work -->
 <div class="col-12 col-md-6 col-lg-4 kx-bento-item">
 <div class="kx-bento-inner kx-bento-card kx-bg-emerald-subtle">
-<div class="kx-bento-visual kx-rev-stage d-flex align-items-center justify-content-center p-3">
-<ol class="list-unstyled mb-0 text-white" style="font-size:0.9rem;line-height:1.7;">
-<li><strong style="color:#eeff04;">1.</strong> Free audit</li>
-<li><strong style="color:#eeff04;">2.</strong> Tracking fix</li>
-<li><strong style="color:#eeff04;">3.</strong> Launch</li>
-<li><strong style="color:#eeff04;">4.</strong> Weekly report</li>
-<li><strong style="color:#eeff04;">5.</strong> You own every account</li>
+<style>
+.kx-hw-stage{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:16px 18px}
+.kx-hw-list{position:relative;z-index:2;width:100%;max-width:290px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.kx-hw-rail{position:absolute;left:19px;top:18px;bottom:18px;width:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.kx-hw-rail::after{content:"";position:absolute;left:0;top:-38%;width:100%;height:38%;background:linear-gradient(180deg,transparent,#eeff04 60%,transparent);animation:kxHwBeam 3.6s ease-in-out infinite}
+.kx-hw-step{position:relative;display:flex;align-items:center;gap:10px;padding:7px 11px 7px 9px;border-radius:11px;background:rgba(8,22,14,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px);transition:transform .25s ease,border-color .25s ease;animation:kxHwPulse 7.5s ease-in-out infinite}
+.kx-hw-step:hover{transform:translateX(4px);border-color:rgba(238,255,4,.55)}
+.kx-hw-step:nth-child(2){animation-delay:0s}
+.kx-hw-step:nth-child(3){animation-delay:1.5s}
+.kx-hw-step:nth-child(4){animation-delay:3s}
+.kx-hw-step:nth-child(5){animation-delay:4.5s}
+.kx-hw-step:nth-child(6){animation-delay:6s}
+.kx-hw-ico{position:relative;flex-shrink:0;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(238,255,4,.12);color:#eeff04;border:1px solid rgba(238,255,4,.35)}
+.kx-hw-label{color:#f3f6f4;font-size:.82rem;font-weight:600;line-height:1.15;flex:1;white-space:nowrap}
+.kx-hw-tag{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(238,255,4,.85);background:rgba(238,255,4,.09);padding:2px 6px;border-radius:999px;flex-shrink:0}
+@keyframes kxHwBeam{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(380%);opacity:0}}
+@keyframes kxHwPulse{0%,100%{border-color:rgba(255,255,255,.1);box-shadow:none;transform:scale(1)}10%,22%{border-color:rgba(238,255,4,.6);box-shadow:0 0 18px rgba(238,255,4,.16);transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.kx-hw-rail::after,.kx-hw-step{animation:none!important}}
+</style>
+<div class="kx-bento-visual kx-rev-stage kx-hw-stage">
+<div aria-hidden="true" class="kx-radar"></div>
+<ol class="kx-hw-list">
+<li aria-hidden="true" class="kx-hw-rail"></li>
+<li class="kx-hw-step"><span class="kx-hw-ico"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="12"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span><span class="kx-hw-label">Free audit</span><span class="kx-hw-tag">Step 01</span></li>
+<li class="kx-hw-step"><span class="kx-hw-ico"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="12"><path d="M12 20V10M18 20V4M6 20v-6"></path></svg></span><span class="kx-hw-label">Tracking fix</span><span class="kx-hw-tag">Step 02</span></li>
+<li class="kx-hw-step"><span class="kx-hw-ico"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="12"><path d="m13 2-8 12h6l-1 8 8-12h-6l1-8Z"></path></svg></span><span class="kx-hw-label">Launch</span><span class="kx-hw-tag">Step 03</span></li>
+<li class="kx-hw-step"><span class="kx-hw-ico"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="12"><path d="M3 17l6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg></span><span class="kx-hw-label">Weekly report</span><span class="kx-hw-tag">Step 04</span></li>
+<li class="kx-hw-step"><span class="kx-hw-ico"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="12"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span class="kx-hw-label">You own every account</span><span class="kx-hw-tag">Step 05</span></li>
 </ol>
 </div>
 <div class="content-grid-box">
