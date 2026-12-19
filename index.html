@@ -2783,6 +2783,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     const s = document.createElement('script');
                     s.id = 'rive-player-js';
                     s.src = 'https://unpkg.com/@rive-app/webgl2@2.60.0/rive.js';
+                    s.integrity = 'sha384-fOR/3zsoyX14zFzc+58thhInTQmWOektB4hzN2okHP2cYot39XzbUEnXkB9imCz4';
+                    s.crossOrigin = 'anonymous';
+                    s.referrerPolicy = 'no-referrer';
                     s.defer = true;
                     s.onload = () => {
                         if (window.rive && window.rive.Rive && window._riveQueue.length) {
@@ -3017,35 +3020,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         ScrollTrigger.refresh();
     });
     </script>
-<script>
-(function(){
-  document.addEventListener('click', function(e) {
-    var link = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/919560567598"]') : null;
-    if (!link) return;
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: 'whatsapp_audit_click',
-      link_url: link.href,
-      link_text: (link.textContent || '').trim().slice(0, 120),
-      page_path: window.location.pathname
-    });
-  });
-  document.addEventListener('submit', function(e) {
-    var form = e.target;
-    if (!form || !form.getAttribute) return;
-    var onsubmit = form.getAttribute('onsubmit') || '';
-    if (onsubmit.indexOf('wa.me/919560567598') !== -1) {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: 'whatsapp_audit_click',
-        link_url: 'https://wa.me/919560567598',
-        link_text: 'audit_form_submit',
-        page_path: window.location.pathname
-      });
-    }
-  });
-})();
-</script>
 <script defer="" src="assets/js/kx-cro-tracking.js"></script>
 </body>
 </html> <!-- Parsed with iubenda experimental class in 0.017 sec. -->

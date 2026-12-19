@@ -51,7 +51,7 @@
     });
   });
 
-  // 3. WhatsApp click tracking (upgraded with location)
+  // 3. WhatsApp click & form-submit tracking (upgraded with location)
   document.addEventListener('click', function (e) {
     var wa = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
     if (!wa) return;
@@ -62,6 +62,20 @@
       link_location: wa.closest('header') ? 'header' : (wa.closest('footer') ? 'footer' : 'body'),
       page_path: window.location.pathname
     });
+  });
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.getAttribute) return;
+    var onsubmit = form.getAttribute('onsubmit') || '';
+    if (onsubmit.indexOf('wa.me/919560567598') !== -1) {
+      window.dataLayer.push({
+        event: 'whatsapp_audit_click',
+        link_url: 'https://wa.me/919560567598',
+        link_text: 'audit_form_submit',
+        page_path: window.location.pathname
+      });
+    }
   });
 
   // 4. Pricing CTA click tracking (pricing.html)
