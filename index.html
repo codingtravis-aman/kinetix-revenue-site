@@ -22,7 +22,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
 <title>B2B Growth &amp; Revenue Systems Agency | GEO, Ads &amp; Tracking</title>
 <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
 <style type="text/css">
         @font-face {
             font-family: 'DM Serif Display';
@@ -1774,7 +1773,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="container">
 <nav aria-label="Primary navigation" class="navbar">
 <div class="navbar-brand">
-<a aria-current="page" class="custom-logo-link kx-brand-lockup" href="/" rel="home"><img alt="Kinetix Revenue" class="kx-brand-kmark" height="480" src="assets/images/Kinetix_mark_icon.png" width="480"/><span class="kx-brand-wordmark">INETIX</span></a>
+<a aria-current="page" class="custom-logo-link kx-brand-lockup" href="/" rel="home"><img alt="Kinetix Revenue" class="kx-brand-kmark" height="112" src="assets/images/Kinetix_mark_icon_112.webp" width="112"/><span class="kx-brand-wordmark">INETIX</span></a>
 </div>
 <div class="navbar-menu">
 <a class="menu-start-project d-xl-none" href="/contact">Book Free Audit</a>
@@ -1851,13 +1850,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="row justify-content-center">
 <div class="col-12 col-lg-8 col-xl-6 hero-content text-center">
 <style>
-.kx-hero-inds{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0.85rem auto 0;max-width:560px}
+.hero-block{overflow-x:clip!important;max-width:100%!important}.hero-content{max-width:100%!important;padding-left:16px!important;padding-right:16px!important;box-sizing:border-box!important}.hero-content h1{overflow-wrap:break-word!important;max-width:100%!important}.kx-hero-inds{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0.85rem auto 0;max-width:560px}
 .kx-hero-ind{font-size:.73rem;font-weight:600;color:rgba(255,255,255,.78);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.26rem .72rem;white-space:nowrap}
 </style>
 <h1 class="h1 text-white mb-3" data-animate="blur-in" data-cms="hero_h1" data-cms-html="true"><span>Built to Win Search, Ads &amp;</span> Bookings.</h1>
 <div class="text-white text-large" data-animate="blur-in">
 <p data-cms="hero_subtext" class="mb-0" style="max-width:580px;margin:0 auto;line-height:1.55;">Search, Paid Ads, Server-Side Tracking, and WhatsApp AI booking—built as one connected system so clicks turn into booked calls.</p>
-<div aria-label="Industries we focus on" class="kx-hero-inds">
+<div role="group" aria-label="Industries we focus on" class="kx-hero-inds">
 <span class="kx-hero-ind">Clinics &amp; MedSpas</span>
 <span class="kx-hero-ind">Education</span>
 <span class="kx-hero-ind">Real Estate</span>
@@ -2852,7 +2851,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }); </script>
 <script id="iubenda-forms-js-extra"> var iubFormParams = [];
             //# sourceURL=iubenda-forms-js-extra </script>
-<script defer="" id="siteground-optimizer-lazy-sizes-js-js" src="./assets/downloaded/wp-content/plugins/sg-cachepress/assets/js/lazysizes.min.js"></script>
+
 <script id="kinetix-custom-js-extra"> var wp_ajax = { "url": "/wp-admin/admin-ajax.php" };
             //# sourceURL=kinetix-custom-js-extra </script>
 <script id="gforms_recaptcha_recaptcha-js-extra"> var gforms_recaptcha_recaptcha_strings = { "nonce": "83f2da7ec7", "disconnect": "Disconnecting", "change_connection_type": "Resetting", "spinner":"", "connection_type": "classic", "disable_badge": "1", "change_connection_type_title": "Change Connection Type", "change_connection_type_message": "Changing the connection type will delete your current settings.  Do you want to proceed?", "disconnect_title": "Disconnect", "disconnect_message": "Disconnecting from reCAPTCHA will delete your current settings.  Do you want to proceed?", "site_key": "6LcD54IpAAAAAEynmHPToVBxeOEm93x5QsPoQ4QJ" };
@@ -2933,17 +2932,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     };
                     document.body.appendChild(s);
                 };
-                if ('IntersectionObserver' in window) {
-                    const riveIo = new IntersectionObserver((entries) => {
-                        if (entries.some((e) => e.isIntersecting)) {
-                            loadRive();
-                            riveIo.disconnect();
-                        }
-                    }, { rootMargin: '300px' });
-                    canvases.forEach((c) => riveIo.observe(c));
-                } else {
+                const riveEvents = ['scroll', 'pointerdown', 'touchstart', 'keydown'];
+                const triggerRive = () => {
+                    riveEvents.forEach((ev) => window.removeEventListener(ev, triggerRive));
                     loadRive();
-                }
+                };
+                riveEvents.forEach((ev) => window.addEventListener(ev, triggerRive, { once: true, passive: true }));
+                const schedRive = () => {
+                    if ('requestIdleCallback' in window) {
+                        requestIdleCallback(triggerRive, { timeout: 4500 });
+                    } else {
+                        setTimeout(triggerRive, 4500);
+                    }
+                };
+                if (document.readyState === 'complete') { schedRive(); } else { window.addEventListener('load', schedRive, { once: true }); }
             }
 
             // 3. Load reCAPTCHA only on form focus/pointerdown
