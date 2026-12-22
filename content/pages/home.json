@@ -1,14 +1,14 @@
 {
   "title": "Home Page",
-  "hero_h1": "Revenue systems<br/><span>built to</span> scale.",
-  "hero_subtext": "We engineer Next-Gen Search (GEO, AEO & SEO), Paid Ads, Server-Side Tracking, AI WhatsApp Agents, and Fast Funnels for Healthcare & Aesthetic Clinics, Education & Admissions, Real Estate, Home Improvement & Contractors, and B2B Tech & Professional Services.",
+  "hero_h1": "<span>Win AI Search. Turn Ads</span> Into Bookings.",
+  "hero_subtext": "Data science-led paid ads and in-house SEO tech, built to get you found, chosen and booked.",
   "primary_cta_text": "Book Free Audit",
   "primary_cta_url": "https://wa.me/919560567598",
   "secondary_cta_text": "Get Custom Growth Architecture",
   "secondary_cta_url": "#growth-architecture",
   "cards": [
     {
-      "title": "Healthcare & Aesthetic Clinics: Fast Funnels + 5s WhatsApp Booking",
+      "title": "Healthcare & Aesthetic Clinics: Fast Funnels + Instant WhatsApp Booking",
       "cta_url": "work/index.html#healthcare",
       "poster": "assets/images/cards/card_home_sys_01_healthcare.png"
     },
