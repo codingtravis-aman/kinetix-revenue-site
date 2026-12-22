@@ -50,3 +50,11 @@
 - [WhatsApp AI Booking with n8n](https://kinetixrevenue.com/blog/whatsapp-ai-booking-n8n)
 - [Omnichannel Paid Ads Stack](https://kinetixrevenue.com/blog/omnichannel-paid-ads-stack)
 - [High-Speed Booking Funnels](https://kinetixrevenue.com/blog/high-speed-booking-funnels)
+
+## Industries We Serve
+
+- [Industries Hub](https://kinetixrevenue.com/industries/): Overview of our five-system setup across dental, med spa, real estate, and school admissions.
+- [Dental Marketing Agency](https://kinetixrevenue.com/industries/dental-marketing): Local SEO, Google Ads, GEO, tracking, and WhatsApp follow-up for dental practices (US, UK, Australia, UAE).
+- [Med Spa Marketing Agency](https://kinetixrevenue.com/industries/med-spa-marketing): Policy-aware paid ads, SEO, GEO, tracking, and booking automation for aesthetic and dermatology clinics (UAE, UK, US, Australia).
+- [Real Estate Marketing Agency](https://kinetixrevenue.com/industries/real-estate-marketing): Search, Meta ads, microsites, server-side CRM tracking, and WhatsApp viewing workflows for developers and brokerages (UAE, UK, US, Australia).
+- [School Admissions Marketing](https://kinetixrevenue.com/industries/school-admissions-marketing): Open-house funnels, paid ads, education SEO, tracking, and tour-booking automation for schools, preschools, and colleges (UAE, UK, US).
