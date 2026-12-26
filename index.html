@@ -68,8 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="./assets/downloaded/wp-content/themes/grizzly/build/css/main-ef828304c6.css" id="kinetix-main-css" media="all" rel="stylesheet"/>
 <style>
     .hero-content [data-animate],
-    .hero-content [data-animate] *,
-    #systems .project-content[data-animate] {
+    .hero-content [data-animate] * {
         opacity: 1 !important;
         filter: none !important;
         transform: none !important;
@@ -2003,7 +2002,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="project-video-box"><video aria-label="Healthcare &amp; Aesthetic Clinics booking funnel and WhatsApp AI automation" autoplay="" class="img-fluid kx-media-cover lazy-video" data-cms-attr="poster" data-cms-src="cards.0.poster" data-src="./assets/images/new/Healthcare &amp; Aesthetic 1.mp4" loop="" muted="" playsinline="" poster="./assets/images/cards/card_home_sys_01_healthcare.webp" preload="none"></video></div>
 <div class="hover-effect"><a class="hover-effect-inner" data-cms-href="cards.0.cta_url" href="/work/#healthcare"><span>View System →</span><span>View System →</span><span>View System →</span><span>View System →</span><span>View System →</span><span>View System →</span></a></div>
 </div>
-<div class="col-12 col-md-6 col-lg-5 col-xl-5 project-content" data-animate="fade-right">
+<div class="col-12 col-md-6 col-lg-5 col-xl-5 project-content">
 <div class="project-content-inner">
 <div class="project-detail">
 <h2 class="h3 mb-lg-5" data-animate="fade-right" data-cms="cards.0.title">Healthcare &amp; Aesthetic Clinics: Fast Funnels + Instant WhatsApp Booking</h2>
@@ -2989,14 +2988,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <script defer="" src="./assets/downloaded/wp-content/uploads/siteground-optimizer-assets/siteground-optimizer-combined-js-3ac83f310c91fe9d5ece60a3614054c8.js"></script>
 <script>
-    window.addEventListener("load", function () {
-        document.querySelectorAll(".client-logos-listing").forEach(function (slider) {
+    (function () {
+        var sliders = document.querySelectorAll(".client-logos-listing");
+        if (!sliders.length || !("MutationObserver" in window)) return;
+
+        function stopSlider(slider) {
             var instance = slider.swiper;
-            if (!instance || !instance.autoplay) return;
+            if (!instance || !instance.autoplay) return false;
             instance.autoplay.stop();
-            instance.setTransition(0);
+            var wrapper = instance.wrapperEl;
+            if (wrapper) {
+                var position = window.getComputedStyle(wrapper).transform;
+                wrapper.style.transitionDuration = "0ms";
+                wrapper.style.transform = position;
+            }
+            return true;
+        }
+
+        sliders.forEach(function (slider) {
+            if (stopSlider(slider)) return;
+            var observer = new MutationObserver(function () {
+                if (stopSlider(slider)) observer.disconnect();
+            });
+            observer.observe(slider, { attributes: true, attributeFilter: ["class"] });
         });
-    }, { once: true });
+    })();
 </script>
 <script>
     window.addEventListener("load", function () {
