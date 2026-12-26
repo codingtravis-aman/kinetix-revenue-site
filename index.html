@@ -66,6 +66,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="//www.google.com" rel="dns-prefetch"/>
 <link as="style" href="./assets/downloaded/wp-content/themes/grizzly/build/css/main-ef828304c6.css" rel="preload"/>
 <link href="./assets/downloaded/wp-content/themes/grizzly/build/css/main-ef828304c6.css" id="kinetix-main-css" media="all" rel="stylesheet"/>
+<style>
+    .hero-content [data-animate],
+    .hero-content [data-animate] *,
+    #systems .project-content[data-animate] {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+    }
+</style>
 <script class="_iub_cs_skip" defer="" id="iubenda-head-inline-scripts-0" type="text/javascript"> var _iub = _iub || [];
         _iub.csConfiguration = { "askConsentAtCookiePolicyUpdate": true, "perPurposeConsent": true, "siteId": 3660671, "cookiePolicyId": 59066399, "i18n": { "en-GB": { "banner": { "customize_button_caption": "Learn More" } } }, "banner": { "acceptButtonCaptionColor": "#000000", "acceptButtonColor": "#EEFF04", "acceptButtonDisplay": true, "closeButtonDisplay": false, "customizeButtonDisplay": true, "fontSizeBody": "16px", "logo": null, "position": "float-bottom-right", "rejectButtonDisplay": true, "showTitle": false } };
         _iub.csLangConfiguration = { "en-GB": { "cookiePolicyId": 59066399 } };
@@ -2979,6 +2988,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             //# sourceURL=iubenda-cons-js-extra </script> <script defer="" src="/assets/js/kx-receptionist.js"></script>
 </div>
 <script defer="" src="./assets/downloaded/wp-content/uploads/siteground-optimizer-assets/siteground-optimizer-combined-js-3ac83f310c91fe9d5ece60a3614054c8.js"></script>
+<script>
+    window.addEventListener("load", function () {
+        document.querySelectorAll(".client-logos-listing").forEach(function (slider) {
+            var instance = slider.swiper;
+            if (!instance || !instance.autoplay) return;
+            instance.autoplay.stop();
+            instance.setTransition(0);
+        });
+    }, { once: true });
+</script>
 <script>
     window.addEventListener("load", function () {
         if (!window.gsap || !window.ScrollTrigger) return;
