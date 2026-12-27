@@ -66,6 +66,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="//www.google.com" rel="dns-prefetch"/>
 <link as="style" href="./assets/downloaded/wp-content/themes/grizzly/build/css/main-ef828304c6.css" rel="preload"/>
 <link href="./assets/downloaded/wp-content/themes/grizzly/build/css/main-ef828304c6.css" id="kinetix-main-css" media="all" rel="stylesheet"/>
+<style>
+    .hero-content [data-animate],
+    .hero-content [data-animate] * {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+    }
+</style>
 <script class="_iub_cs_skip" defer="" id="iubenda-head-inline-scripts-0" type="text/javascript"> var _iub = _iub || [];
         _iub.csConfiguration = { "askConsentAtCookiePolicyUpdate": true, "perPurposeConsent": true, "siteId": 3660671, "cookiePolicyId": 59066399, "i18n": { "en-GB": { "banner": { "customize_button_caption": "Learn More" } } }, "banner": { "acceptButtonCaptionColor": "#000000", "acceptButtonColor": "#EEFF04", "acceptButtonDisplay": true, "closeButtonDisplay": false, "customizeButtonDisplay": true, "fontSizeBody": "16px", "logo": null, "position": "float-bottom-right", "rejectButtonDisplay": true, "showTitle": false } };
         _iub.csLangConfiguration = { "en-GB": { "cookiePolicyId": 59066399 } };
@@ -1994,7 +2002,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="project-video-box"><video aria-label="Healthcare &amp; Aesthetic Clinics booking funnel and WhatsApp AI automation" autoplay="" class="img-fluid kx-media-cover lazy-video" data-cms-attr="poster" data-cms-src="cards.0.poster" data-src="./assets/images/new/Healthcare &amp; Aesthetic 1.mp4" loop="" muted="" playsinline="" poster="./assets/images/cards/card_home_sys_01_healthcare.webp" preload="none"></video></div>
 <div class="hover-effect"><a class="hover-effect-inner" data-cms-href="cards.0.cta_url" href="/work/#healthcare"><span>View System →</span><span>View System →</span><span>View System →</span><span>View System →</span><span>View System →</span><span>View System →</span></a></div>
 </div>
-<div class="col-12 col-md-6 col-lg-5 col-xl-5 project-content" data-animate="fade-right">
+<div class="col-12 col-md-6 col-lg-5 col-xl-5 project-content">
 <div class="project-content-inner">
 <div class="project-detail">
 <h2 class="h3 mb-lg-5" data-animate="fade-right" data-cms="cards.0.title">Healthcare &amp; Aesthetic Clinics: Fast Funnels + Instant WhatsApp Booking</h2>
@@ -2979,6 +2987,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             //# sourceURL=iubenda-cons-js-extra </script> <script defer="" src="/assets/js/kx-receptionist.js"></script>
 </div>
 <script defer="" src="./assets/downloaded/wp-content/uploads/siteground-optimizer-assets/siteground-optimizer-combined-js-3ac83f310c91fe9d5ece60a3614054c8.js"></script>
+<script>
+    (function () {
+        var sliders = document.querySelectorAll(".client-logos-listing");
+        if (!sliders.length || !("MutationObserver" in window)) return;
+
+        function stopSlider(slider) {
+            var instance = slider.swiper;
+            if (!instance || !instance.autoplay) return false;
+            instance.autoplay.stop();
+            var wrapper = instance.wrapperEl;
+            if (wrapper) {
+                var position = window.getComputedStyle(wrapper).transform;
+                wrapper.style.transitionDuration = "0ms";
+                wrapper.style.transform = position;
+            }
+            return true;
+        }
+
+        sliders.forEach(function (slider) {
+            if (stopSlider(slider)) return;
+            var observer = new MutationObserver(function () {
+                if (stopSlider(slider)) observer.disconnect();
+            });
+            observer.observe(slider, { attributes: true, attributeFilter: ["class"] });
+        });
+    })();
+</script>
 <script>
     window.addEventListener("load", function () {
         if (!window.gsap || !window.ScrollTrigger) return;
