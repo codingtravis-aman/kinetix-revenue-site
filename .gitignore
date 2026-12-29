@@ -9,3 +9,7 @@ pseo/
 .DS_Store
 Thumbs.db
 .vscode/
+.data/
+.dev.vars
+.env
+.env.*
