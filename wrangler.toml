@@ -1,0 +1,17 @@
+name = "kinetix-revenue-site"
+main = "worker.js"
+compatibility_date = "2025-04-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = true
+
+[[kv_namespaces]]
+binding = "RANK_TRACKER_KV"
+id = "826d8e2ca97244af8f29f184b3f996da"
+
+[vars]
+GSC_SITE_URL = "https://kinetixrevenue.com/"
