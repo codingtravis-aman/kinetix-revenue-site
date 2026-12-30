@@ -497,32 +497,15 @@ body.post-type-archive-project {
     text-align: center;
 }
 
-/* 5. Clean Homepage CTA Pill Adjustment for longer CTA copy */
-.cta-section .btn-group {
-    width: auto !important;
-    min-width: 0 !important;
-    height: auto !important;
-    display: inline-flex !important;
-    justify-content: center !important;
+/* 5. Ensure transparent logo & clean centered CTA button matching homepage */
+.cta-section .kx-light-logo {
     background: transparent !important;
 }
-.cta-section .btn-group > span.bg-white {
-    display: none !important;
+.cta-section.kx-cta-centered .btn-group {
+    min-width: 340px;
 }
-.cta-section .btn-group .cta-btn {
-    position: relative !important;
-    width: auto !important;
-    height: auto !important;
-    padding: 0.95rem 2.1rem !important;
-    border-radius: 999px !important;
-    background: #0b0d0c !important;
-    color: #eeff04 !important;
-    border: 1.5px solid #1c854e !important;
-    white-space: nowrap !important;
-    box-shadow: 0 12px 32px rgba(11, 13, 12, 0.22) !important;
-}
-.cta-section .btn-group .cta-btn small {
-    color: #eeff04 !important;
+.cta-section.kx-cta-centered .btn-group .cta-btn {
+    white-space: nowrap;
 }
 @media (max-width: 575.98px) {
     .kx-bench-metrics {
@@ -531,12 +514,13 @@ body.post-type-archive-project {
     #architectures .project-content-inner {
         padding: 1.25rem 0 0 !important;
     }
-    .cta-section .btn-group,
-    .cta-section .btn-group .cta-btn {
-        width: 100% !important;
-        min-height: 48px !important;
-        white-space: normal !important;
-        padding: 0.85rem 1.25rem !important;
+    .cta-section.kx-cta-centered .btn-group {
+        min-width: 0;
+        width: 100%;
+    }
+    .cta-section.kx-cta-centered .btn-group .cta-btn {
+        width: 100%;
+        white-space: normal;
     }
 }
 </style>
@@ -622,7 +606,7 @@ body.post-type-archive-project {
 <div class="text-white text-large" data-animate="blur-in">
 <p data-cms="hero_subtext">We build predictable revenue systems—combining Next-Gen Search (SEO &amp; AI visibility), high-intent paid ads, 24/7 AI automation, and conversion-focused web funnels. All backed by server-side tracking so every dollar is tied to real pipeline.</p>
 </div>
-<div class="kx-hero-cta-row" data-animate="blur-in">
+<div class="kx-hero-cta-row">
 <a class="btn hero-cta-btn" data-cms-href="primary_cta_url" href="https://wa.me/919560567598" data-rampify-conversion="booking"><span class="btn-text" data-cms="primary_cta_text">Book Free 15-Min Audit ↗</span><span aria-hidden="true" class="kx-btn-arrow">↗</span></a>
 <a class="btn hero-cta-btn kx-hero-cta-secondary" data-cms-href="secondary_cta_url" href="#architectures"><span class="btn-text" data-cms="secondary_cta_text">Explore 5 Architectures</span></a>
 </div>
