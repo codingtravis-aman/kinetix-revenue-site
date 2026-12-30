@@ -1,0 +1,102 @@
+/* Kinetix Revenue — Lightweight Cross-Document View Transitions */
+html {
+    scroll-behavior: smooth;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+/* Keep header and footer still during navigation */
+header,
+.header,
+header.site-header {
+    view-transition-name: kx-site-header;
+}
+
+footer,
+.footer,
+footer.site-footer {
+    view-transition-name: kx-site-footer;
+}
+
+main,
+main.main {
+    view-transition-name: kx-site-main;
+}
+
+::view-transition-old(kx-site-header),
+::view-transition-new(kx-site-header),
+::view-transition-old(kx-site-footer),
+::view-transition-new(kx-site-footer) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* Smooth fade + 10px upward move on <main>, 240ms ease-out */
+@keyframes kx-main-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes kx-main-exit {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+::view-transition-old(kx-site-main) {
+    animation: kx-main-exit 120ms ease-out both;
+}
+
+::view-transition-new(kx-site-main) {
+    animation: kx-main-enter 240ms ease-out both;
+}
+
+/* Fallback subtle enter animation for browsers without View Transitions API */
+main.kx-pt-enter {
+    animation: kx-main-enter 240ms ease-out both;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+    @view-transition {
+        navigation: none;
+    }
+    ::view-transition-old(kx-site-main),
+    ::view-transition-new(kx-site-main),
+    ::view-transition-old(kx-site-header),
+    ::view-transition-new(kx-site-header),
+    ::view-transition-old(kx-site-footer),
+    ::view-transition-new(kx-site-footer),
+    main.kx-pt-enter {
+        animation: none !important;
+    }
+}
+
+/* Light matching skeleton placeholder for lazy images & videos (zero layout shift) */
+img[loading="lazy"],
+video.lazy-video {
+    background: linear-gradient(110deg, #07120c 8%, #0e2418 18%, #07120c 33%);
+    background-size: 200% 100%;
+}
+
+/* Defer rendering of below-the-fold sections while keeping all text/links in initial HTML */
+footer.footer,
+footer.site-footer,
+.kx-about-bento-sec + .kx-about-bento-sec {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 520px;
+}
