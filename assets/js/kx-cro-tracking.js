@@ -78,7 +78,7 @@
     }
   });
 
-  // 4. Pricing CTA click tracking (pricing.html)
+  // 4. CTA click tracking
   document.addEventListener('click', function (e) {
     var pCta = e.target && e.target.closest ? e.target.closest('.kx-tier-cta') : null;
     if (!pCta) return;

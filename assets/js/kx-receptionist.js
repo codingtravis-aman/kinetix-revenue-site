@@ -1,6 +1,6 @@
 /*!
  * Kinetix Revenue — Interactive Website Receptionist ("Maya")
- * Explains all 5 services, real pricing tiers, terms, and Improvement Guarantee,
+ * Explains all 5 services, real pricing tiers, and ownership/billing terms,
  * recommends the right plan, and converts visitors to WhatsApp / Audit leads.
  */
 (function () {
@@ -26,17 +26,17 @@
     } catch (e) {}
   }
 
-  /* -------- Exact Pricing & Services Data (synced with pricing.html) -------- */
+  /* -------- Custom-Scoped Services Data -------- */
   var DATA = {
     search: {
       name: 'Search Visibility (SEO + GEO + AEO + AIO + SXO)',
       url: '/services/next-gen-search',
       tiers: [
-        { kw: '25 keywords', usd: '$99/mo', approx: '≈ £80 / AED 365', min: '$297 (3-mo min)' },
-        { kw: '50 keywords', usd: '$149/mo', approx: '≈ £120 / AED 545', min: '$447 (3-mo min)' },
-        { kw: '100 keywords', usd: '$199/mo', approx: '≈ £160 / AED 730', min: '$597 (3-mo min)' },
-        { kw: '150 keywords', usd: '$249/mo', approx: '≈ £195 / AED 915', min: '$747 (3-mo min)' },
-        { kw: '200 keywords', usd: '$299/mo', approx: '≈ £235 / AED 1,100', min: '$897 (3-mo min)' }
+        { kw: '25 keywords', usd: 'Custom quote', approx: '' },
+        { kw: '50 keywords', usd: 'Custom quote', approx: '' },
+        { kw: '100 keywords', usd: 'Custom quote', approx: '' },
+        { kw: '150 keywords', usd: 'Custom quote', approx: '' },
+        { kw: '200 keywords', usd: 'Custom quote', approx: '' }
       ]
     },
     ads: {
@@ -45,14 +45,12 @@
       plans: [
         {
           label: '1 Platform',
-          usd: '$299/mo',
-          approx: '≈ £235 / AED 1,100',
+          usd: 'Custom quote', approx: '',
           desc: 'Choose Google, Meta, OpenAI (ChatGPT), Snapchat, or LinkedIn Ads. 100% client-owned ad account.'
         },
         {
           label: 'All 5 Platforms + sGTM',
-          usd: '$349/mo',
-          approx: '≈ £275 / AED 1,280',
+          usd: 'Custom quote', approx: '',
           desc: 'Google, Meta, OpenAI (ChatGPT), Snapchat & LinkedIn managed together + server-side tracking included.'
         }
       ]
@@ -61,31 +59,21 @@
       name: 'Analytics & Server-Side Tracking',
       url: '/services/analytics-tracking',
       plans: [
-        { label: 'Tracking Audit', usd: '$29 one-time', approx: '≈ £25 / AED 105', desc: 'One-time full tracking audit.' },
-        { label: 'GTM Server-Side Tracking', usd: '$59 one-time', approx: '≈ £45 / AED 215', desc: 'One-time sGTM setup. Server hosting paid by client.' }
+        { label: 'Tracking Audit', usd: 'Custom quote', approx: '', desc: 'One-time full tracking audit.' },
+        { label: 'GTM Server-Side Tracking', usd: 'Custom quote', approx: '', desc: 'One-time sGTM setup. Server hosting paid by client.' }
       ]
     },
     ai: {
       name: 'AI Automations & WhatsApp Agents',
       url: '/services/ai-automation',
-      price: 'From $99',
-      approx: '≈ £80 / AED 365',
+      price: 'Custom quote', approx: '',
       desc: 'Starts with 1 custom n8n or WhatsApp workflow (extra workflows scoped separately). Full ownership stays with you.'
     },
     web: {
       name: 'Web & Funnel Development',
       url: '/services/web-funnel-development',
-      price: 'From $129',
-      approx: '≈ £100 / AED 475',
+      price: 'Custom quote', approx: '',
       desc: 'Fast, mobile-first landing pages & structured websites scoped to your build.'
-    },
-    guarantee: {
-      summary: 'If your tracked keywords show no improvement in average position or impressions in Google Search Console after 3 months, we refund our service fee.',
-      conditions: [
-        'Keywords and starting positions are agreed in writing before work starts.',
-        'You give website & Search Console access and approve/publish changes within 7 days.',
-        'Rankings on page 1 or any specific position are not guaranteed.'
-      ]
     }
   };
 
@@ -303,10 +291,10 @@
     { label: 'Recommend a Plan', action: 'wizard_start', accent: true },
     { label: 'Search (SEO/GEO)', action: 'search' },
     { label: 'Paid Ads', action: 'ads' },
-    { label: 'Tracking ($29/$59)', action: 'tracking' },
+    { label: 'Tracking Setup', action: 'tracking' },
     { label: 'AI Automation', action: 'ai' },
     { label: 'Websites', action: 'web' },
-    { label: 'Guarantee', action: 'guarantee' },
+    { label: 'Billing & Ownership', action: 'terms' },
     { label: 'Book Free Audit', action: 'lead_form' }
   ];
 
@@ -316,28 +304,28 @@
     return '<div class="kx-rec-ctas">' +
       '<a class="kx-rec-cta wa" href="' + buildWaLink(waMsg) + '" target="_blank" rel="noopener noreferrer" data-kx-rec-wa="' + escHtml(serviceLabel || 'General') + '">WhatsApp Now →</a>' +
       '<a class="kx-rec-cta primary" href="' + buildContactLink(serviceLabel, state.leadUrl) + '" data-kx-rec-contact="' + escHtml(serviceLabel || 'General') + '">Book Free 15-Min Audit</a>' +
-      '<a class="kx-rec-cta ghost" href="/pricing">Full Pricing</a>' +
+      '<a class="kx-rec-cta ghost" href="/contact">Get a quote</a>' +
       '</div>';
   }
 
   function showAllPricing() {
     state.selectedPlan = 'Full Pricing Overview';
-    var html = '<p>Here is our complete transparent pricing (USD, with approx GBP &amp; AED):</p>' +
+    var html = '<p>Tell us about your business and goals. We'll reply within 24 hours with a plan and pricing.</p>' +
       '<div class="kx-rec-card">' +
-      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Search Visibility (25–200 kw)</span><span class="kx-rec-card-sub">SEO + GEO + AEO + AIO + SXO · 3-mo min</span></div><span class="kx-rec-card-price">$99–$299/mo</span></div>' +
-      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Paid Ads · 1 Platform</span><span class="kx-rec-card-sub">Google, Meta, OpenAI, Snapchat or LinkedIn</span></div><span class="kx-rec-card-price">$299/mo</span></div>' +
-      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Paid Ads · All 5 + sGTM</span><span class="kx-rec-card-sub">All platforms managed + server-side tracking</span></div><span class="kx-rec-card-price">$349/mo</span></div>' +
-      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Tracking Audit</span><span class="kx-rec-card-sub">One-time full tracking audit</span></div><span class="kx-rec-card-price">$29</span></div>' +
-      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">GTM Server-Side Tracking</span><span class="kx-rec-card-sub">One-time setup (hosting paid by client)</span></div><span class="kx-rec-card-price">$59</span></div>' +
-      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">AI Automations &amp; WhatsApp</span><span class="kx-rec-card-sub">1 n8n / WhatsApp workflow to start</span></div><span class="kx-rec-card-price">From $99</span></div>' +
-      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Websites &amp; Funnels</span><span class="kx-rec-card-sub">Fast mobile-first build</span></div><span class="kx-rec-card-price">From $129</span></div>' +
+      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Search Visibility (25–200 kw)</span><span class="kx-rec-card-sub">SEO + GEO + AEO + AIO + SXO · 3-mo min</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Paid Ads · 1 Platform</span><span class="kx-rec-card-sub">Google, Meta, OpenAI, Snapchat or LinkedIn</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Paid Ads · All 5 + sGTM</span><span class="kx-rec-card-sub">All platforms managed + server-side tracking</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Tracking Audit</span><span class="kx-rec-card-sub">One-time full tracking audit</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">GTM Server-Side Tracking</span><span class="kx-rec-card-sub">One-time setup (hosting paid by client)</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">AI Automations &amp; WhatsApp</span><span class="kx-rec-card-sub">1 n8n / WhatsApp workflow to start</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Websites &amp; Funnels</span><span class="kx-rec-card-sub">Fast mobile-first build</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
       '</div>' +
       '<p style="font-size:11.6px;color:rgba(255,255,255,0.68)">Ad spend &amp; server hosting are paid directly by you. You own 100% of your accounts, data &amp; workflows.</p>' +
       ctaRow('All Plans');
     botSay(html, [
       { label: 'Recommend Best Plan', action: 'wizard_start', accent: true },
       { label: 'Search Tiers', action: 'search' },
-      { label: 'Improvement Guarantee', action: 'guarantee' },
+      { label: 'Billing & Ownership', action: 'terms' },
       { label: 'Send My Website URL', action: 'lead_form' }
     ]);
   }
@@ -345,15 +333,15 @@
   function showSearch() {
     state.selectedPlan = 'Search Visibility';
     var rows = DATA.search.tiers.map(function (t) {
-      return '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">' + t.kw + '</span><span class="kx-rec-card-sub">' + t.approx + ' · ' + t.min + '</span></div><span class="kx-rec-card-price">' + t.usd + '</span></div>';
+      return '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">' + t.kw + '</span><span class="kx-rec-card-sub">' + t.approx + ' · ' + t.min + '</span></div><span class="kx-rec-card-price">Custom quote</span></div>';
     }).join('');
     var html = '<p><strong>' + DATA.search.name + '</strong> — get found on Google, AI Overviews, ChatGPT &amp; Perplexity. We plan and create the pages &amp; content needed to move your keywords up.</p>' +
       '<div class="kx-rec-card">' + rows + '</div>' +
-      '<p style="font-size:12px;">Backed by our <strong>3-Month Improvement Guarantee</strong> (service fee refunded if GSC shows no improvement in avg position or impressions).</p>' +
+      '<p style="font-size:12px;">Target keywords &amp; baseline are agreed before work starts, with clear monthly Google Search Console reports.</p>' +
       '<p style="font-size:12px;"><a href="' + DATA.search.url + '">Explore Search Visibility →</a></p>' +
       ctaRow('Next-Gen Search (SEO/GEO)');
     botSay(html, [
-      { label: 'Guarantee Conditions', action: 'guarantee', accent: true },
+      { label: 'Billing & Ownership', action: 'terms', accent: true },
       { label: 'Pair with Paid Ads', action: 'ads' },
       { label: 'Get Free Search Review', action: 'lead_form' },
       { label: 'All Pricing', action: 'all_pricing' }
@@ -363,15 +351,15 @@
   function showAds() {
     state.selectedPlan = 'Performance Marketing (Paid Ads)';
     var rows = DATA.ads.plans.map(function (p) {
-      return '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">' + p.label + '</span><span class="kx-rec-card-sub">' + p.approx + ' · ' + p.desc + '</span></div><span class="kx-rec-card-price">' + p.usd + '</span></div>';
+      return '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">' + p.label + '</span><span class="kx-rec-card-sub">' + p.approx + ' · ' + p.desc + '</span></div><span class="kx-rec-card-price">Custom quote</span></div>';
     }).join('');
     var html = '<p><strong>' + DATA.ads.name + '</strong> — billed monthly, 100% client-owned ad accounts. Ad spend &amp; hosting are paid directly by you.</p>' +
       '<div class="kx-rec-card">' + rows + '</div>' +
-      '<p style="font-size:12px;">Tip: For just <strong>+$50/mo</strong>, the $349/mo plan covers all 5 platforms <em>plus</em> server-side tracking.</p>' +
+      '<p style="font-size:12px;">We scope ad management and server-side tracking together based on your channels and goals.</p>' +
       '<p style="font-size:12px;"><a href="' + DATA.ads.url + '">Explore Paid Ads →</a></p>' +
       ctaRow('Performance Marketing (Paid Ads)');
     botSay(html, [
-      { label: 'Get $29 Tracking Audit', action: 'tracking' },
+      { label: 'Request Tracking Audit', action: 'tracking' },
       { label: 'Add AI WhatsApp Replies', action: 'ai' },
       { label: 'Book Ads Review', action: 'lead_form', accent: true },
       { label: 'All Pricing', action: 'all_pricing' }
@@ -381,15 +369,15 @@
   function showTracking() {
     state.selectedPlan = 'Analytics & Server-Side Tracking';
     var rows = DATA.tracking.plans.map(function (p) {
-      return '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">' + p.label + '</span><span class="kx-rec-card-sub">' + p.approx + ' · ' + p.desc + '</span></div><span class="kx-rec-card-price">' + p.usd + '</span></div>';
+      return '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">' + p.label + '</span><span class="kx-rec-card-sub">' + p.approx + ' · ' + p.desc + '</span></div><span class="kx-rec-card-price">Custom quote</span></div>';
     }).join('');
     var html = '<p><strong>' + DATA.tracking.name + '</strong> — stop losing conversion data to ad blockers &amp; cookie limits. Clean GA4, GTM, Meta CAPI &amp; conversion tracking.</p>' +
       '<div class="kx-rec-card">' + rows + '</div>' +
       '<p style="font-size:12px;"><a href="' + DATA.tracking.url + '">Explore Tracking Setup →</a></p>' +
       ctaRow('Analytics & Server-Side Tracking');
     botSay(html, [
-      { label: 'Bundle with Ads ($349/mo)', action: 'ads', accent: true },
-      { label: 'Send URL for $29 Audit', action: 'lead_form' },
+      { label: 'Get a custom quote', action: 'lead_form', accent: true },
+      { label: 'Request Free Audit', action: 'lead_form' },
       { label: 'All Pricing', action: 'all_pricing' }
     ]);
   }
@@ -398,7 +386,7 @@
     state.selectedPlan = 'AI Automations';
     var html = '<p><strong>' + DATA.ai.name + '</strong> — reply to leads 24/7, qualify intent &amp; budget, and book directly onto your calendar.</p>' +
       '<div class="kx-rec-card">' +
-      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">AI Automation Build</span><span class="kx-rec-card-sub">' + DATA.ai.approx + ' · ' + DATA.ai.desc + '</span></div><span class="kx-rec-card-price">' + DATA.ai.price + '</span></div>' +
+      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">AI Automation Build</span><span class="kx-rec-card-sub">' + DATA.ai.approx + ' · ' + DATA.ai.desc + '</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
       '</div>' +
       '<p style="font-size:12px;">You keep full ownership of your workflows, accounts &amp; data. Third-party hosting/tool fees are paid directly by you.</p>' +
       '<p style="font-size:12px;"><a href="' + DATA.ai.url + '">Explore AI Automations →</a></p>' +
@@ -414,7 +402,7 @@
     state.selectedPlan = 'Web & Funnel Development';
     var html = '<p><strong>' + DATA.web.name + '</strong> — fast, conversion-focused landing pages and structured websites built to turn clicks into booked calls.</p>' +
       '<div class="kx-rec-card">' +
-      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Website / Funnel Build</span><span class="kx-rec-card-sub">' + DATA.web.approx + ' · ' + DATA.web.desc + '</span></div><span class="kx-rec-card-price">' + DATA.web.price + '</span></div>' +
+      '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Website / Funnel Build</span><span class="kx-rec-card-sub">' + DATA.web.approx + ' · ' + DATA.web.desc + '</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
       '</div>' +
       '<p style="font-size:12px;"><a href="' + DATA.web.url + '">Explore Web &amp; Funnels →</a></p>' +
       ctaRow('Web & Funnel Development');
@@ -425,25 +413,12 @@
     ]);
   }
 
-  function showGuarantee() {
-    var conds = DATA.guarantee.conditions.map(function (c) { return '<li>' + c + '</li>'; }).join('');
-    var html = '<p><strong>Improvement Guarantee (Search Visibility)</strong></p>' +
-      '<p>' + DATA.guarantee.summary + '</p>' +
-      '<div class="kx-rec-card"><p style="margin-bottom:4px;font-size:12px;"><strong>3 Clear Conditions:</strong></p><ul class="kx-rec-list">' + conds + '</ul></div>' +
-      ctaRow('Search Visibility Guarantee');
-    botSay(html, [
-      { label: 'See Search Tiers', action: 'search', accent: true },
-      { label: 'Billing & Ownership', action: 'terms' },
-      { label: 'Book Free Audit', action: 'lead_form' }
-    ]);
-  }
-
   function showTerms() {
     var html = '<p><strong>Simple Billing &amp; Ownership Rules</strong></p>' +
       '<div class="kx-rec-card"><ul class="kx-rec-list">' +
       '<li><strong>Full Ownership:</strong> You own your website, GSC, ad accounts, tracking containers &amp; automation workflows.</li>' +
-      '<li><strong>Monthly Plans:</strong> Billed monthly in advance (Search Visibility has a 3-month minimum).</li>' +
-      '<li><strong>One-Time Builds:</strong> 50% advance to start, 50% upon delivery.</li>' +
+      '<li><strong>Custom Scopes:</strong> Plans are tailored to your business and goals after a quick call.</li>' +
+      '<li><strong>24-Hour Reply:</strong> Share your goals and we send a tailored plan within 24 hours.</li>' +
       '<li><strong>Ad Spend &amp; Hosting:</strong> Paid directly by you, never marked up inside our fee.</li>' +
       '<li><strong>Payment Methods:</strong> Stripe, Wise, or wire transfer (USD, GBP &amp; AED).</li>' +
       '</ul></div>' +
@@ -515,7 +490,6 @@
       case 'tracking': return showTracking();
       case 'ai': return showAi();
       case 'web': return showWeb();
-      case 'guarantee': return showGuarantee();
       case 'terms': return showTerms();
       case 'wizard_start': return startWizard();
       case 'lead_form': return showLeadForm();
@@ -523,13 +497,13 @@
         state.leadGoal = 'Google & AI Search Visibility';
         state.selectedPlan = 'Search Visibility';
         return botSay(
-          '<p>Best match for organic Google + AI citations: <strong>Search Visibility</strong> (includes SEO, GEO, AEO, AIO &amp; SXO + Improvement Guarantee):</p>' +
+          '<p>Best match for organic Google + AI citations: <strong>Search Visibility</strong> (includes SEO, GEO, AEO, AIO &amp; SXO with monthly GSC tracking):</p>' +
           '<div class="kx-rec-card">' +
-          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Starting out / Local</span><span class="kx-rec-card-sub">25 keywords · 3-mo min ($297)</span></div><span class="kx-rec-card-price">$99/mo</span></div>' +
-          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Growing Business</span><span class="kx-rec-card-sub">100–150 keywords · most popular</span></div><span class="kx-rec-card-price">$199–$249/mo</span></div>' +
-          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Aggressive / Multi-area</span><span class="kx-rec-card-sub">200 keywords · 3-mo min ($897)</span></div><span class="kx-rec-card-price">$299/mo</span></div>' +
+          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Starting out / Local</span><span class="kx-rec-card-sub">25 target keywords</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Growing Business</span><span class="kx-rec-card-sub">100–150 keywords · most popular</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Aggressive / Multi-area</span><span class="kx-rec-card-sub">200 target keywords</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
           '</div>' + ctaRow('Search Visibility'),
-          [{ label: 'Get Free Search Review', action: 'lead_form', accent: true }, { label: 'Read Guarantee', action: 'guarantee' }, { label: 'All Plans', action: 'all_pricing' }]
+          [{ label: 'Get Free Search Review', action: 'lead_form', accent: true }, { label: 'Billing & Ownership', action: 'terms' }, { label: 'All Plans', action: 'all_pricing' }]
         );
       case 'wiz_ads':
         state.leadGoal = 'Fast Leads via Paid Ads';
@@ -537,34 +511,34 @@
         return botSay(
           '<p>For fast tracked leads, I recommend <strong>Performance Marketing</strong>:</p>' +
           '<div class="kx-rec-card">' +
-          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Single Channel Focus</span><span class="kx-rec-card-sub">Google, Meta, OpenAI, Snapchat or LinkedIn</span></div><span class="kx-rec-card-price">$299/mo</span></div>' +
-          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Best Value: All 5 + sGTM</span><span class="kx-rec-card-sub">Only +$50/mo extra &amp; includes tracking!</span></div><span class="kx-rec-card-price">$349/mo</span></div>' +
-          '</div><p style="font-size:11.6px;color:rgba(255,255,255,0.68)">Ad spend &amp; hosting are paid directly by you.</p>' + ctaRow('Performance Marketing ($349/mo All 5 + sGTM)'),
-          [{ label: 'Book Ads Review', action: 'lead_form', accent: true }, { label: 'See Tracking First ($29)', action: 'tracking' }, { label: 'All Plans', action: 'all_pricing' }]
+          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Single Channel Focus</span><span class="kx-rec-card-sub">Google, Meta, OpenAI, Snapchat or LinkedIn</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Best Value: All 5 + sGTM</span><span class="kx-rec-card-sub">Multi-platform + server-side tracking</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+          '</div><p style="font-size:11.6px;color:rgba(255,255,255,0.68)">Ad spend &amp; hosting are paid directly by you.</p>' + ctaRow('Performance Marketing (Custom Quote)'),
+          [{ label: 'Book Ads Review', action: 'lead_form', accent: true }, { label: 'See Tracking First', action: 'tracking' }, { label: 'All Plans', action: 'all_pricing' }]
         );
       case 'wiz_tracking':
         state.leadGoal = 'Fix Conversion Tracking';
-        state.selectedPlan = 'GTM Server-Side Tracking ($59)';
+        state.selectedPlan = 'GTM Server-Side Tracking';
         return botSay(
           '<p>Smart move — fixing tracking first saves wasted ad spend! Start with:</p>' +
           '<div class="kx-rec-card">' +
-          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Tracking Audit (quick check)</span><span class="kx-rec-card-sub">One-time diagnostic</span></div><span class="kx-rec-card-price">$29</span></div>' +
-          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Full sGTM Setup (recommended)</span><span class="kx-rec-card-sub">One-time build (hosting paid by client)</span></div><span class="kx-rec-card-price">$59</span></div>' +
-          '</div>' + ctaRow('GTM Server-Side Tracking ($59)'),
+          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Tracking Audit (quick check)</span><span class="kx-rec-card-sub">One-time diagnostic</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+          '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Full sGTM Setup (recommended)</span><span class="kx-rec-card-sub">One-time build (hosting paid by client)</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
+          '</div>' + ctaRow('GTM Server-Side Tracking'),
           [{ label: 'Send URL to Start', action: 'lead_form', accent: true }, { label: 'All Plans', action: 'all_pricing' }]
         );
       case 'wiz_ai':
         state.leadGoal = 'WhatsApp AI Automation';
-        state.selectedPlan = 'AI Automations (from $99)';
+        state.selectedPlan = 'AI Automations';
         return botSay(
-          '<p>Perfect! Our <strong>AI Automations</strong> start <strong>from $99</strong> (1 custom n8n or WhatsApp workflow that replies, qualifies &amp; books 24/7 — and you own it 100%).</p>' + ctaRow('AI Automation (from $99)'),
+          '<p>Perfect! Our <strong>AI Automations</strong> are custom-scoped (n8n or WhatsApp workflows that reply, qualify &amp; book 24/7 — and you own them 100%).</p>' + ctaRow('AI Automation (Custom Quote)'),
           [{ label: 'Scope My Workflow', action: 'lead_form', accent: true }, { label: 'All Plans', action: 'all_pricing' }]
         );
       case 'wiz_web':
         state.leadGoal = 'Website / Funnel Build';
-        state.selectedPlan = 'Websites (from $129)';
+        state.selectedPlan = 'Websites & Funnels';
         return botSay(
-          '<p>Our <strong>Web &amp; Funnel Development</strong> starts <strong>from $129</strong> — scoped to your build for fast mobile speed and higher bookings.</p>' + ctaRow('Website / Funnel (from $129)'),
+          '<p>Our <strong>Web &amp; Funnel Development</strong> is scoped to your build for fast mobile speed and higher bookings.</p>' + ctaRow('Website / Funnel (Custom Quote)'),
           [{ label: 'Scope My Website', action: 'lead_form', accent: true }, { label: 'All Plans', action: 'all_pricing' }]
         );
       default:
@@ -600,7 +574,6 @@
       return;
     }
 
-    if (/\b(guarantee|refund|promise|surety|risk|back)\b/.test(low)) return showGuarantee();
     if (/\b(pay|payment|stripe|wise|wire|billing|invoice|own|ownership|advance|hosting|ad spend|terms|condition|usd|gbp|aed|inr)\b/.test(low)) return showTerms();
     if (/\b(track|gtm|sgtm|server|capi|ga4|pixel|analytics|29|59)\b/.test(low)) return showTracking();
     if (/\b(whatsapp|n8n|bot|agent|automat|ai reply|workflow|crm|auto)\b/.test(low)) return showAi();
@@ -611,7 +584,7 @@
     if (/\b(recommend|suggest|best|choose|confused|which|help|konsa|kya lu|guide|start)\b/.test(low)) return startWizard();
     if (/\b(book|call|audit|contact|email|phone|number|talk|meeting|consult|review|demo)\b/.test(low)) return showLeadForm();
     if (/\b(hi|hello|hey|hlo|namaste|salam|bhai|bro|yo|good morning|good evening)\b/.test(low)) {
-      return botSay('<p>Hey! Welcome to <strong>Kinetix Revenue</strong> 👋 I’m <strong>Maya</strong>, your growth receptionist.</p><p>I can explain all 5 services, exact pricing ($29–$349/mo), and our guarantee — or match you with the best plan. What would you like to check?</p>', DEFAULT_CHIPS);
+      return botSay('<p>Hey! Welcome to <strong>Kinetix Revenue</strong> 👋 I’m <strong>Maya</strong>, your growth receptionist.</p><p>I can explain all 5 services and how we work — or help you request a custom quote. What would you like to check?</p>', DEFAULT_CHIPS);
     }
 
     botSay(
@@ -626,28 +599,28 @@
     var p = (window.location.pathname || '').toLowerCase();
     if (p.indexOf('next-gen-search') !== -1) {
       state.selectedPlan = 'Search Visibility';
-      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Checking out <strong>Search Visibility</strong>?</p><p>Plans run <strong>$99–$299/mo</strong> (25–200 keywords, SEO+GEO+AEO+AIO+SXO) with our 3-month Improvement Guarantee. Want a quick tier match or free review?</p>';
+      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Checking out <strong>Search Visibility</strong>?</p><p>We scope SEO, GEO, AEO, AIO, and SXO to your market with monthly Google Search Console reporting. Want a custom quote or free review?</p>';
     }
     if (p.indexOf('performance-marketing') !== -1) {
       state.selectedPlan = 'Performance Marketing (Paid Ads)';
-      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Looking at <strong>Paid Ads</strong>?</p><p>1 platform is <strong>$299/mo</strong>, or all 5 platforms + server-side tracking is <strong>$349/mo</strong> (ad spend paid directly by you). Want me to compare?</p>';
+      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Looking at <strong>Paid Ads</strong>?</p><p>We manage Google, Meta, OpenAI, Snapchat, and LinkedIn Ads with server-side tracking inside accounts you own. Want a custom quote?</p>';
     }
     if (p.indexOf('analytics-tracking') !== -1) {
       state.selectedPlan = 'Analytics & Server-Side Tracking';
-      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Need clean tracking?</p><p>Our <strong>Tracking Audit is $29</strong> and full <strong>GTM Server-Side Tracking is $59</strong> (one-time). Want to check what fits your site?</p>';
+      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Need clean tracking?</p><p>We run Tracking Audits and set up <strong>GTM Server-Side Tracking</strong> inside accounts you own. Want to check what fits your site?</p>';
     }
     if (p.indexOf('ai-automation') !== -1) {
       state.selectedPlan = 'AI Automations';
-      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Interested in <strong>AI &amp; WhatsApp Automations</strong>?</p><p>Projects start <strong>from $99</strong> (1 custom n8n or WhatsApp workflow you own 100%). Want to scope yours?</p>';
+      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Interested in <strong>AI &amp; WhatsApp Automations</strong>?</p><p>We build custom n8n and WhatsApp workflows you own 100%. Want to scope yours?</p>';
     }
     if (p.indexOf('web-funnel') !== -1) {
       state.selectedPlan = 'Web & Funnel Development';
-      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Planning a faster <strong>Website or Funnel</strong>?</p><p>Builds start <strong>from $129</strong>, scoped to your pages &amp; booking flow. Want a quick estimate?</p>';
+      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Planning a faster <strong>Website or Funnel</strong>?</p><p>Every build is scoped to your pages and booking flow. Want a custom quote?</p>';
     }
     if (p.indexOf('pricing') !== -1) {
-      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋 Comparing plans?</p><p>Tell me your main goal or paste your website URL — I’ll recommend the exact package in 10 seconds.</p>';
+      return '<p>Hi! I’m <strong>Maya</strong> at Kinetix 👋</p><p>Tell us about your business and goals. We’ll reply within 24 hours with a plan and pricing.</p>';
     }
-    return '<p>Hi! Welcome to <strong>Kinetix Revenue</strong> 👋 I’m <strong>Maya</strong>, your AI receptionist.</p><p>I can explain all <strong>5 services, real plans &amp; pricing ($29–$349)</strong>, answer guarantee questions, or book your <strong>free 15-min audit</strong>.</p>';
+    return '<p>Hi! Welcome to <strong>Kinetix Revenue</strong> 👋 I’m <strong>Maya</strong>, your AI receptionist.</p><p>I can explain all <strong>5 services and custom scopes</strong>, explain how each service works, or book your <strong>free 15-min audit</strong>.</p>';
   }
 
   /* -------- Open / Close / Reset -------- */
@@ -710,11 +683,11 @@
             '<input type="text" class="kx-rec-input" placeholder="Ask about pricing, plans, or paste URL..." aria-label="Type your message" />' +
             '<button type="submit" class="kx-rec-send" aria-label="Send message"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>' +
           '</form>' +
-          '<div class="kx-rec-meta">Instant desk · <a href="' + buildWaLink('Hi Kinetix! I have a question about your plans.') + '" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="/pricing">Pricing</a> · <a href="/contact">Book Audit</a></div>' +
+          '<div class="kx-rec-meta">Instant desk · <a href="' + buildWaLink('Hi Kinetix! I have a question about your plans.') + '" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="/contact">Get a quote</a> · <a href="/contact">Book Audit</a></div>' +
         '</div>' +
       '</div>' +
       '<div class="kx-rec-tease" id="kx-rec-tease" style="display:none">' +
-        '<div><strong>Maya · Kinetix Desk</strong>Need plans, pricing ($29–$349), or the right recommendation?</div>' +
+        '<div><strong>Maya · Kinetix Desk</strong>Need a custom quote or the right recommendation?</div>' +
         '<button type="button" class="kx-rec-tease-close" aria-label="Dismiss message">×</button>' +
       '</div>' +
       '<button type="button" class="kx-rec-launcher" aria-expanded="false" aria-label="Open Kinetix Receptionist">' +
