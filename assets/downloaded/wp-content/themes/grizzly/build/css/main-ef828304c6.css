@@ -9132,17 +9132,77 @@ body.blog .latest-post-grid-block {
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 0.85rem;
+    gap: 16px;
+    width: 100% !important;
+    margin-left: auto;
+    margin-right: auto;
     padding-top: 1.75rem;
+}
+.kx-hero-cta-row .hero-cta-btn {
+    align-self: auto;
+    float: none;
+    margin-left: 0;
+    margin-right: 0;
 }
 @media (min-width: 768px) {
     .kx-hero-cta-row {
-        flex-wrap: nowrap !important;
-        width: max-content !important;
-        position: relative;
-        left: 50%;
-        transform: translateX(-50%);
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        position: static;
+        left: auto;
+        transform: none;
     }
+}
+.kx-tools-marquee {
+    overflow: hidden;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.kx-tools-marquee-row {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    opacity: 0.34;
+}
+.kx-tools-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+.kx-tools-marquee-sequence {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 24px;
+    width: max-content;
+    padding-right: 24px;
+}
+.kx-tools-marquee-sequence .logo-item {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    height: auto;
+    padding: 0;
+}
+.kx-tools-marquee-left .kx-tools-marquee-track {
+    animation: kxToolsMarqueeLeft 34s linear infinite;
+}
+.kx-tools-marquee-right .kx-tools-marquee-track {
+    animation: kxToolsMarqueeRight 36s linear infinite;
+}
+.kx-tools-marquee-row:hover .kx-tools-marquee-track {
+    animation-play-state: paused;
+}
+@keyframes kxToolsMarqueeLeft {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes kxToolsMarqueeRight {
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
 }
 
 /* === KINETIX AUDIT & CONTACT MODAL === */
@@ -9428,12 +9488,21 @@ body.blog .latest-post-grid-block {
         -webkit-overflow-scrolling: touch;
     }
     .kx-hero-cta-row {
-        flex-direction: column !important;
-        align-items: stretch !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
         width: 100% !important;
         left: auto !important;
         transform: none !important;
-        gap: 0.75rem !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        gap: 16px !important;
+    }
+    .kx-hero-cta-row .hero-cta-btn {
+        align-self: auto !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
     }
     .kx-audit-actions {
         flex-direction: column !important;
