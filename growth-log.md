@@ -11,3 +11,9 @@
 Site baseline, GSC 1-28 Dec (data starts about 15 Dec): 11 clicks, 459 impressions, avg position 76.
 
 Open: confirm Apps Script response before handling failed submits; bot filtering; re-check GTM live version.
+
+## Cycle 2026-wk53: UK PPC page (branch growth/2026-wk53-uk-ppc)
+
+| Date | Page URL | Change | Baseline | Next check |
+|---|---|---|---|---|
+| 2026-12-31 | /uk/ppc-paid-ads-agency-uk | Title/H1 to B2B PPC intent, three new sections, three FAQs, removed unsourced 30-50% figure | GSC 1-28 Dec: "b2b ppc agency uk" type queries around position 40-60 | 14-28 days after deploy |
