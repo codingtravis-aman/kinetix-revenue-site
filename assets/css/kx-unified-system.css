@@ -1,0 +1,262 @@
+/* Kinetix Revenue — Unified Design System Variant (matches Home & Our Work)
+ * Strictly scoped to body.kx-unified-page so Home (/) and Our Work (/work/)
+ * and all shared stylesheets remain 100% untouched.
+ */
+
+:root {
+    --kx-u-bg-void: #020503;
+    --kx-u-bg-dark: #050a06;
+    --kx-u-bg-obsidian: #070908;
+    --kx-u-bg-card: #060b08;
+    --kx-u-bg-surface: #0d120e;
+    --kx-u-bg-white: #ffffff;
+    --kx-u-emerald: #1C854E;
+    --kx-u-emerald-dark: #0f3b21;
+    --kx-u-accent: #eeff04;
+    --kx-u-accent-secondary: #84cc16;
+    --kx-u-ink-dark: #111111;
+    --kx-u-ink-light: #ffffff;
+    --kx-u-ink-muted: rgba(255, 255, 255, 0.78);
+    --kx-u-border: rgba(255, 255, 255, 0.11);
+    --kx-u-border-accent: rgba(238, 255, 4, 0.42);
+    --kx-u-radius-card: 20px;
+    --kx-u-radius-sm: 14px;
+    --kx-u-radius-pill: 999px;
+}
+
+body.kx-unified-page {
+    background-color: var(--kx-u-bg-void) !important;
+    color: var(--kx-u-ink-light);
+    font-family: "Plus Jakarta Sans", "Satoshi", sans-serif;
+    overflow-x: clip;
+}
+
+/* Container alignment matching Home & Our Work */
+body.kx-unified-page .container {
+    max-width: 1320px;
+}
+
+/* Consistent section rhythm */
+body.kx-unified-page main > .block,
+body.kx-unified-page main > section {
+    padding-top: 84px;
+    padding-bottom: 84px;
+    position: relative;
+}
+
+body.kx-unified-page main > .block.bg-black,
+body.kx-unified-page main > .block.kx-service-caps,
+body.kx-unified-page main > .block.number-with-content,
+body.kx-unified-page main > .block.kx-pricing-section,
+body.kx-unified-page main > .block.counter-number-grid,
+body.kx-unified-page main > .block.faqs-section,
+body.kx-unified-page main > .block.kx-chart-section,
+body.kx-unified-page main > .block.kx-service-intro {
+    background:
+        radial-gradient(ellipse 80% 42% at 50% 0%, rgba(28, 133, 78, 0.14), transparent 72%),
+        var(--kx-u-bg-void) !important;
+}
+
+/* Unified Hero styling matching Home & Our Work */
+body.kx-unified-page .inner-hero-block,
+body.kx-unified-page .hero-block {
+    background:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(28, 133, 78, 0.24), transparent 72%),
+        var(--kx-u-bg-void) !important;
+    min-height: auto;
+    height: auto;
+    padding-top: 7.5rem;
+    padding-bottom: 4.5rem;
+}
+
+/* Typography scale matching Home & Our Work */
+body.kx-unified-page main h1,
+body.kx-unified-page main .h1 {
+    font-size: clamp(2.35rem, 4.8vw, 4.05rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--kx-u-ink-light);
+}
+
+body.kx-unified-page main h2,
+body.kx-unified-page main .h2 {
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+}
+
+body.kx-unified-page main h2 span:not(.kx-price-tag):not(.badge),
+body.kx-unified-page main .h2 span:not(.kx-price-tag):not(.badge) {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-style: italic;
+    background: none !important;
+    -webkit-text-fill-color: var(--kx-u-accent) !important;
+    color: var(--kx-u-accent) !important;
+    padding: 0 0.08em;
+}
+
+body.kx-unified-page main .cta-section h2 span,
+body.kx-unified-page main .cta-section h3 span,
+body.kx-unified-page main .bg-white h2 span {
+    -webkit-text-fill-color: var(--kx-u-emerald) !important;
+    color: var(--kx-u-emerald) !important;
+}
+
+body.kx-unified-page main h3,
+body.kx-unified-page main .h3 {
+    line-height: 1.28;
+}
+
+body.kx-unified-page main p,
+body.kx-unified-page main li {
+    line-height: 1.62;
+}
+
+/* Unified Eyebrow / Pill Tags */
+body.kx-unified-page .kx-price-tag,
+body.kx-unified-page .kx-chart-eyebrow,
+body.kx-unified-page .kx-flag-badge,
+body.kx-unified-page .kx-si-badge {
+    border-radius: var(--kx-u-radius-pill) !important;
+    border: 1px solid rgba(238, 255, 4, 0.35) !important;
+    background: rgba(11, 20, 13, 0.78) !important;
+    color: var(--kx-u-accent) !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase;
+    padding: 0.38rem 0.9rem !important;
+}
+
+/* Unified Key Takeaway Card */
+body.kx-unified-page .kx-key-takeaway {
+    border-left: 3px solid var(--kx-u-accent) !important;
+    background: rgba(12, 26, 17, 0.72) !important;
+    border-radius: 0 var(--kx-u-radius-sm) var(--kx-u-radius-sm) 0 !important;
+    padding: 1rem 1.25rem !important;
+    margin-bottom: 1.25rem;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* Unified Cards (Bento, Masonry, Chart, Flagship, Counters, FAQs) */
+body.kx-unified-page .content-box-masonry-inner,
+body.kx-unified-page .kx-chart-card,
+body.kx-unified-page .kx-flagship-box,
+body.kx-unified-page .kx-svc-price-bar,
+body.kx-unified-page .counter-item-inner,
+body.kx-unified-page .kx-si-stage,
+body.kx-unified-page .kx-si-concept-item,
+body.kx-unified-page .accordion-item {
+    border-radius: var(--kx-u-radius-card) !important;
+    border: 1px solid var(--kx-u-border) !important;
+    background:
+        radial-gradient(ellipse 95% 65% at 50% 0%, rgba(28, 133, 78, 0.22) 0%, rgba(12, 34, 20, 0.12) 55%, transparent 80%),
+        var(--kx-u-bg-card) !important;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+body.kx-unified-page .content-box-masonry-inner:hover,
+body.kx-unified-page .counter-item-inner:hover,
+body.kx-unified-page .kx-si-concept-item:hover,
+body.kx-unified-page .kx-flagship-box:hover,
+body.kx-unified-page .kx-svc-price-bar:hover {
+    transform: translateY(-4px);
+    border-color: rgba(238, 255, 4, 0.46) !important;
+    box-shadow: 0 24px 52px rgba(28, 133, 78, 0.2);
+}
+
+body.kx-unified-page .kx-si-concept-item {
+    padding: 1.25rem 1.35rem;
+}
+
+body.kx-unified-page .accordion-item {
+    overflow: hidden;
+    margin-bottom: 0.9rem;
+    border-radius: 16px !important;
+}
+
+body.kx-unified-page .accordion-button {
+    background: transparent !important;
+    color: var(--kx-u-ink-light) !important;
+    box-shadow: none !important;
+}
+
+body.kx-unified-page .accordion-button:not(.collapsed) {
+    color: var(--kx-u-accent) !important;
+}
+
+body.kx-unified-page .accordion-body {
+    color: var(--kx-u-ink-muted);
+}
+
+/* Unified Buttons matching Home & Our Work */
+body.kx-unified-page .btn-yellow,
+body.kx-unified-page .hero-cta-btn {
+    border-radius: var(--kx-u-radius-pill) !important;
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.6rem !important;
+    font-weight: 700 !important;
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+body.kx-unified-page .btn-yellow {
+    background-color: var(--kx-u-accent) !important;
+    color: var(--kx-u-ink-dark) !important;
+    border: 1px solid var(--kx-u-accent) !important;
+}
+
+body.kx-unified-page .hero-cta-btn:hover,
+body.kx-unified-page .btn-yellow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(238, 255, 4, 0.18);
+}
+
+/* Unified media framing */
+body.kx-unified-page .kx-hero-side-pic,
+body.kx-unified-page .kx-chart-frame {
+    border-radius: var(--kx-u-radius-card);
+    border: 1px solid var(--kx-u-border);
+    overflow: hidden;
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.45);
+}
+
+/* Responsive mobile & tablet tightening */
+@media (max-width: 991.98px) {
+    body.kx-unified-page main > .block,
+    body.kx-unified-page main > section {
+        padding-top: 64px;
+        padding-bottom: 64px;
+    }
+
+    body.kx-unified-page .inner-hero-block,
+    body.kx-unified-page .hero-block {
+        padding-top: 6.25rem;
+        padding-bottom: 3.25rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body.kx-unified-page main > .block,
+    body.kx-unified-page main > section {
+        padding-top: 52px;
+        padding-bottom: 52px;
+    }
+
+    body.kx-unified-page .btn-yellow,
+    body.kx-unified-page .hero-cta-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.kx-unified-page * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
