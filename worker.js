@@ -30,6 +30,7 @@ const BLOCKED_ROOT_FILES = new Set([
   ".assetsignore",
   ".gitignore",
   "copywriter.md",
+  "growth-log.md",
 ]);
 
 const ROUTE_MAP = new Map([

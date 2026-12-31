@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en-GB">
-<head>
+<head><script>/* kx-dev-guard */(function(h){if(h!=="kinetixrevenue.com"&&h!=="www.kinetixrevenue.com"){["G-ZSBLWSRZ6J","G-451MX2Y304","G-VPKCKFY52M"].forEach(function(id){window["ga-disable-"+id]=true;});}})(location.hostname);</script>
 <!-- Google Tag Manager -->
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -946,14 +946,15 @@ lottieCanvases.forEach((canvas) => {
     };
 
     try {
-      await fetch(SCRIPT_URL, {
+      var res = await fetch(SCRIPT_URL, {
         method: "POST",
-        mode: "no-cors",
         headers: {
           "Content-Type": "text/plain"
         },
         body: JSON.stringify(payload)
       });
+      var result = await res.json();
+      if (result.status !== "success") throw new Error("lead_not_saved");
 
       try {
         sessionStorage.setItem("kx_lead_submitted", JSON.stringify({
@@ -965,28 +966,15 @@ lottieCanvases.forEach((canvas) => {
 
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
-        event: "generate_lead",
-        service: payload.service,
-        budget: payload.budget || "",
-        transport_type: "beacon"
-      });
-      window.dataLayer.push({
         event: "lead_form_submit",
         service: payload.service,
         transport_type: "beacon"
       });
-      if (typeof window.gtag === "function") {
-        window.gtag("event", "generate_lead", {
-          service: payload.service,
-          value: 1,
-          currency: "USD"
-        });
-      }
 
       form.reset();
       window.location.href = "/thank-you";
     } catch (err) {
-      if (statusEl) statusEl.textContent = "Something went wrong. Please try again.";
+      if (statusEl) statusEl.textContent = "We could not send your request. Please try again or message us on WhatsApp: +91 95605 67598.";
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = "Send &amp; Get My Audit Plan &rarr;";
