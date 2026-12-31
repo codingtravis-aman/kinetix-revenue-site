@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en-GB">
-<head>
+<head><script>/* kx-dev-guard */(function(h){if(h!=="kinetixrevenue.com"&&h!=="www.kinetixrevenue.com"){["G-ZSBLWSRZ6J","G-451MX2Y304","G-VPKCKFY52M"].forEach(function(id){window["ga-disable-"+id]=true;});}})(location.hostname);</script>
 <!-- Google Tag Manager -->
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -383,6 +383,12 @@ lottieCanvases.forEach((canvas) => {
     service: info.service || "General Audit",
     source_path: info.source_path || "/contact.html"
   });
+
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", {
+      service: info.service || "General Audit"
+    });
+  }
 
   if (typeof window.fbq === "function") {
     window.fbq("track", "Lead", {
