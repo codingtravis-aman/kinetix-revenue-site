@@ -969,7 +969,110 @@ lottieCanvases.forEach((canvas) => {
         { "@type": "FAQPage", "mainEntity": [{ "@type": "Question", "name": val("t10-q"), "acceptedAnswer": { "@type": "Answer", "text": val("t10-a") } }] }
       ]
     };
-    $("t10-out").textContent = '
+    $("t10-out").textContent = '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n<\/script>';
+
+    // 11. robots.txt
+    var dis = val("t11-dis").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    var bots = Array.prototype.slice.call(document.querySelectorAll("#t11-bots input:checked")).map(function (b) { return b.value; });
+    bots.push("*");
+    var rLines = [];
+    bots.forEach(function (b) {
+      rLines.push("User-agent: " + b);
+      rLines.push("Allow: /");
+      dis.forEach(function (p) { rLines.push("Disallow: " + p); });
+      rLines.push("");
+    });
+    rLines.push("Sitemap: " + val("t11-sm"));
+    $("t11-out").textContent = rLines.join("\n");
+
+    // 12. llms.txt
+    var u12 = val("t12-urls").split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    $("t12-out").textContent = "# " + val("t12-name") + "\n\n> " + val("t12-sum") + "\n\n- Regions: " + val("t12-reg") + "\n\n## Key Pages\n" + u12.map(function (u) { return "- " + u; }).join("\n");
+
+    // 13. OG & Twitter
+    $("t13-out").textContent =
+      '<meta property="og:type" content="website" />\n' +
+      '<meta property="og:title" content="' + val("t13-title") + '" />\n' +
+      '<meta property="og:description" content="' + val("t13-desc") + '" />\n' +
+      '<meta property="og:url" content="' + val("t13-url") + '" />\n' +
+      '<meta property="og:image" content="' + val("t13-img") + '" />\n' +
+      '<meta name="twitter:card" content="summary_large_image" />';
+
+    // 14. Slug & Canonical
+    var slug = val("t14-raw").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    var dom14 = val("t14-dom").replace(/\/+$/, "");
+    $("t14-out").textContent = "Slug: /" + slug + ".html\n<link rel=\"canonical\" href=\"" + dom14 + "/" + slug + ".html\" />";
+
+    // 15. XML Sitemap
+    var u15 = val("t15-urls").split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var freq15 = val("t15-freq"), pri15 = val("t15-pri") || "0.8";
+    $("t15-out").textContent = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      u15.map(function (u) { return "  <url><loc>" + u + "</loc><changefreq>" + freq15 + "</changefreq><priority>" + pri15 + "</priority></url>"; }).join("\n") +
+      "\n</urlset>";
+
+    // 16. Keyword Density
+    var txt16 = val("t16-text").trim();
+    var words16 = txt16 ? txt16.toLowerCase().match(/[a-z0-9]+/g) || [] : [];
+    var stop = { "the":1,"and":1,"for":1,"in":1,"to":1,"of":1,"a":1,"is":1,"on":1,"with":1,"your":1,"you":1 };
+    var freq = {};
+    words16.forEach(function (w) { if (!stop[w] && w.length > 2) freq[w] = (freq[w] || 0) + 1; });
+    var top = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; }).slice(0, 4).map(function (k) {
+      return k + " (" + fmt((freq[k] / Math.max(1, words16.length)) * 100) + "%)";
+    });
+    $("t16-out").innerHTML = "Words: <strong>" + words16.length + "</strong> &bull; Reading Time: <strong>" + Math.max(1, Math.ceil(words16.length / 200)) + " min</strong><br>Top Keywords: <strong>" + (top.join(", ") || "None") + "</strong>";
+
+    // 17. AI-Buzzword Detector
+    var txt17 = val("t17-text").toLowerCase();
+    var buzz = ["unleash","elevate","supercharge","game-changer","game changer","seamlessly","holistic","synergy","cut through the noise","unlock your potential"];
+    var hits = buzz.filter(function (b) { return txt17.indexOf(b) !== -1; });
+    $("t17-out").innerHTML = hits.length
+      ? "Flagged AI Buzzwords (<strong>" + hits.length + "</strong>): <strong>" + hits.join(", ") + "</strong>"
+      : "Clean copy! <strong>0 AI buzzwords detected.</strong>";
+
+    // 18. AEO 40-60 Word Checker
+    var w18 = (val("t18-text").trim().match(/\S+/g) || []).length;
+    var ok18 = w18 >= 40 && w18 <= 60;
+    $("t18-out").innerHTML = "Word Count: <strong>" + w18 + " words</strong> &bull; Status: <strong>" + (ok18 ? "Ideal AEO Length (40-60)" : w18 < 40 ? "Too short (aim 40-60)" : "Trim slightly (aim 40-60)") + "</strong>";
+
+    // 19. Headline Scorer
+    var hl = val("t19-hl").trim();
+    var score19 = 35;
+    if (hl.length >= 35 && hl.length <= 75) score19 += 20;
+    if (/\d/.test(hl)) score19 += 20;
+    if (/free|book|qualified|audit|days|without|fast|revenue|roi/i.test(hl)) score19 += 25;
+    $("t19-out").innerHTML = "Headline Score: <strong>" + Math.min(100, score19) + "/100</strong> (" + hl.length + " chars)";
+
+    // 20. UTM Builder
+    var u20 = val("t20-url").trim() || "https://kinetixrevenue.com/";
+    var params = [];
+    if (val("t20-src").trim()) params.push("utm_source=" + encodeURIComponent(val("t20-src").trim().toLowerCase()));
+    if (val("t20-med").trim()) params.push("utm_medium=" + encodeURIComponent(val("t20-med").trim().toLowerCase()));
+    if (val("t20-camp").trim()) params.push("utm_campaign=" + encodeURIComponent(val("t20-camp").trim().toLowerCase()));
+    if (val("t20-cont").trim()) params.push("utm_content=" + encodeURIComponent(val("t20-cont").trim().toLowerCase()));
+    $("t20-out").textContent = u20 + (u20.indexOf("?") === -1 ? "?" : "&") + params.join("&");
+
+    // 21. Signal Loss Estimator
+    var sp21 = num("t21-spend"), cv21 = Math.max(1, num("t21-conv")), ios21 = num("t21-ios") / 100;
+    var lostRate = ios21 * 0.42;
+    var trueConv = cv21 / (1 - Math.min(0.65, lostRate));
+    var hiddenConv = trueConv - cv21;
+    $("t21-out").innerHTML = "Estimated Unattributed Conversions: <strong>+" + fmt(Math.round(hiddenConv)) + "/mo</strong><br>Reported CPA: <strong>" + money(sp21 / cv21) + "</strong> vs True CPA: <strong>" + money(sp21 / trueConv) + "</strong>";
+
+    // 22. WhatsApp Link
+    var ph22 = val("t22-phone").replace(/[^0-9]/g, "");
+    var msg22 = val("t22-msg").trim();
+    var waUrl = "https://wa.me/" + ph22 + (msg22 ? "?text=" + encodeURIComponent(msg22) : "");
+    $("t22-out").textContent = waUrl;
+    $("t22-test").href = waUrl;
+  }
+
+  document.querySelectorAll(".kx-tools-body input, .kx-tools-body select, .kx-tools-body textarea").forEach(function (el) {
+    el.addEventListener("input", updateAll);
+    el.addEventListener("change", updateAll);
+  });
+  updateAll();
+})();
+</script>
 
 <script defer src="assets/js/kx-cro-tracking.js"></script>
 <script defer="" src="/assets/js/kx-page-transitions.js"></script>
