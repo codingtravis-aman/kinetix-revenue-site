@@ -310,7 +310,7 @@
 
   function showAllPricing() {
     state.selectedPlan = 'Full Pricing Overview';
-    var html = '<p>Tell us about your business and goals. We'll reply within 24 hours with a plan and pricing.</p>' +
+    var html = '<p>Tell us about your business and goals. We’ll reply within 24 hours with a plan and pricing.</p>' +
       '<div class="kx-rec-card">' +
       '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Search Visibility (25–200 kw)</span><span class="kx-rec-card-sub">SEO + GEO + AEO + AIO + SXO · 3-mo min</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
       '<div class="kx-rec-card-row"><div><span class="kx-rec-card-lbl">Paid Ads · 1 Platform</span><span class="kx-rec-card-sub">Google, Meta, OpenAI, Snapchat or LinkedIn</span></div><span class="kx-rec-card-price">Custom quote</span></div>' +
