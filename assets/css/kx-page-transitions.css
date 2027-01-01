@@ -86,11 +86,16 @@ main.kx-pt-enter {
     }
 }
 
-/* Light matching skeleton placeholder for lazy images & videos (zero layout shift) */
-img[loading="lazy"],
+/* Light matching skeleton placeholder for lazy photos & videos (skip transparent PNG/SVG logos) */
+img[loading="lazy"]:not(.kx-light-logo):not(.kx-brand-kmark):not(.custom-logo):not([src$=".png"]):not([src$=".svg"]),
 video.lazy-video {
     background: linear-gradient(110deg, #07120c 8%, #0e2418 18%, #07120c 33%);
     background-size: 200% 100%;
+}
+img.kx-light-logo,
+img.kx-brand-kmark,
+img.custom-logo {
+    background: transparent !important;
 }
 
 /* Defer rendering of below-the-fold sections while keeping all text/links in initial HTML */

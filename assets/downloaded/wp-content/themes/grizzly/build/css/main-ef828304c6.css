@@ -10750,6 +10750,7 @@ input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.68) !im
 .cta-section.kx-cta-centered .btn-group span.bg-white {
   left: 50% !important;
   top: 50% !important;
+  transform: translate(-50%, -50%);
   transition: none !important;
   pointer-events: none;
 }
