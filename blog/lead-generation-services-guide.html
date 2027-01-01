@@ -82,6 +82,226 @@ gtag('config', 'G-ZSBLWSRZ6J'); </script>
 <script defer src="https://www.rampify.dev/tracker.js" data-site-id="342f5806-62c0-4d87-9698-85a8981d98c6"></script>
 <link href="/assets/css/kx-page-transitions.css" rel="stylesheet"/>
 <link href="/assets/css/kx-unified-system.css" rel="stylesheet"/>
+<style>
+.kx-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0 2.25rem;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+}
+.single-post-content .kx-table-wrap table {
+  width: 100%;
+  min-width: 540px;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.single-post-content .kx-table-wrap th {
+  background: #07120b;
+  color: #eeff04;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 2px solid rgba(238, 255, 4, 0.35);
+  white-space: normal;
+  text-align: left;
+}
+.single-post-content .kx-table-wrap td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.1);
+  vertical-align: top;
+  color: #161c18;
+}
+.single-post-content .kx-table-wrap tbody tr:nth-child(even) td {
+  background: #f8fbf9;
+}
+.single-post-content .kx-table-wrap tr:last-child td {
+  border-bottom: none;
+}
+.kx-pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+.kx-pillar-card {
+  background: #f6faf7;
+  border: 1px solid rgba(28, 133, 78, 0.22);
+  border-left: 4px solid #1C854E;
+  border-radius: 10px;
+  padding: 1.15rem 1.35rem;
+}
+.kx-pillar-num {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #146c3e;
+  margin-bottom: 0.3rem;
+}
+.kx-pillar-card h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #0b140e;
+  margin: 0 0 0.45rem;
+}
+.kx-pillar-card p {
+  margin: 0;
+  color: #253029;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+.kx-leak-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+.kx-leak-card {
+  background: #0b140e;
+  border: 1px solid rgba(238, 255, 4, 0.28);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+  color: #edf2ee;
+}
+.kx-leak-card strong {
+  display: block;
+  color: #eeff04;
+  font-size: 0.98rem;
+  margin-bottom: 0.35rem;
+}
+.kx-leak-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #d8e5dd;
+}
+.kx-playbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+.kx-playbook-card {
+  display: block;
+  background: #ffffff;
+  border: 1px solid rgba(11, 20, 14, 0.14);
+  border-top: 3px solid #1C854E;
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+  text-decoration: none;
+  color: #161c18;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.kx-playbook-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(11, 20, 14, 0.08);
+  border-color: #1C854E;
+}
+.kx-playbook-card strong {
+  display: block;
+  font-size: 1rem;
+  color: #0b140e;
+  margin-bottom: 0.3rem;
+}
+.kx-playbook-card span {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #36453b;
+  margin-bottom: 0.5rem;
+}
+.kx-playbook-card em {
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #146c3e;
+}
+.kx-checklist-box {
+  background: #f4f8f5;
+  border: 1px solid rgba(28, 133, 78, 0.25);
+  border-radius: 12px;
+  padding: 1.35rem 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+.kx-checklist-box ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.kx-checklist-box li {
+  margin-bottom: 0.7rem;
+  line-height: 1.55;
+  color: #1b261f;
+}
+.kx-checklist-box li:last-child {
+  margin-bottom: 0;
+}
+.kx-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.5rem 0 2.25rem;
+}
+.kx-faq-card {
+  background: #f4f8f5;
+  border: 1px solid rgba(28, 133, 78, 0.22);
+  border-left: 3px solid #1C854E;
+  border-radius: 10px;
+  padding: 1.15rem 1.35rem;
+}
+.kx-faq-card h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0b140e;
+  margin: 0 0 0.45rem;
+}
+.kx-faq-card p {
+  margin: 0;
+  color: #253029;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+.kx-inline-cta, .kx-bottom-cta {
+  background: linear-gradient(145deg, #07120b 0%, #0b1924 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-left: 4px solid #eeff04;
+  border-radius: 12px;
+  padding: 1.5rem 1.6rem;
+  margin: 2rem 0;
+  color: #ffffff;
+}
+.kx-inline-cta h3, .kx-bottom-cta h3 {
+  color: #eeff04;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+.kx-inline-cta p, .kx-bottom-cta p {
+  color: #d8e5dd;
+  margin-bottom: 1rem;
+}
+.kx-inline-cta .kx-cta-micro, .kx-bottom-cta .kx-cta-micro {
+  font-size: 0.84rem;
+  color: #93c5fd;
+  margin: 0.75rem 0 0;
+}
+.single-post-content .kx-inline-cta a.btn,
+.single-post-content .kx-bottom-cta a.btn {
+  color: #0b0d0e;
+  text-decoration: none;
+  font-weight: 700;
+}
+.kx-hero-img {
+  border-radius: 12px;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 12px 32px rgba(11, 20, 14, 0.12);
+}
+</style>
 </head>
 <body class="wp-singular post-template-default single single-post single-format-standard custom-background wp-custom-logo wp-theme-grizzly kx-unified-page">
 <!-- Google Tag Manager (noscript) -->
@@ -185,7 +405,7 @@ gtag('config', 'G-ZSBLWSRZ6J'); </script>
 </div>
 <div class="col-12 col-lg-8">
 <div class="single-post-content-wrapper">
-<img alt="Connected lead generation system across search, paid ads, landing pages, tracking, and follow-up" class="img-fluid mb-4 wp-post-image" decoding="async" fetchpriority="high" height="358" loading="eager" src="../assets/images/cards/card_blog_05_paid_ads.png" width="640"/>
+<img alt="Connected lead generation system across search, paid ads, landing pages, tracking, and follow-up" class="img-fluid mb-4 wp-post-image kx-hero-img" decoding="async" fetchpriority="high" height="358" loading="eager" src="../assets/images/cards/card_blog_05_paid_ads.png" width="640"/>
 <div class="single-post-content" id="guide-content">
 <p>Hiring <strong>lead generation services</strong> sounds simple on paper: pay a partner, receive enquiries, and book more customers. In practice, most businesses end up with disconnected spreadsheets, ad accounts they cannot access, and phone calls nobody can trace back to a campaign.</p>
 <p>This guide explains what modern lead generation actually includes, how to compare service models, and the checks to run before handing over your marketing budget.</p>
@@ -196,21 +416,46 @@ gtag('config', 'G-ZSBLWSRZ6J'); </script>
 
 <h2 id="chapter-1">The 5 parts of a working lead generation system</h2>
 <p>When one agency runs ads, a freelancer builds landing pages, and nobody owns tracking, leads leak between every handoff. High-performing systems keep five components connected:</p>
-<h3>1. Search visibility (SEO, AEO, and GEO)</h3>
+
+<div class="kx-pillar-grid">
+<div class="kx-pillar-card">
+<span class="kx-pillar-num">Pillar 01 · Organic &amp; AI Search</span>
+<h3>Search visibility (SEO, AEO, and GEO)</h3>
 <p>Buyers search Google, Maps, and AI assistants such as ChatGPT and Perplexity before filling out a form. <a href="/services/next-gen-search">Next-Gen Search (SEO, AEO &amp; GEO)</a> structures service pages, local signals, and clear FAQ markup so your business shows up when intent is already high. For a practical side-by-side breakdown, read <a href="/blog/geo-vs-aeo-vs-seo">GEO vs. AEO vs. SEO</a>.</p>
-<h3>2. Targeted paid acquisition</h3>
+</div>
+<div class="kx-pillar-card">
+<span class="kx-pillar-num">Pillar 02 · Demand Capture</span>
+<h3>Targeted paid acquisition</h3>
 <p>Search and social ads put your core offers in front of people looking right now. Well-managed <a href="/services/performance-marketing">Performance Marketing (Paid Ads)</a> builds campaigns around specific services or treatments instead of generic brand terms — and runs inside ad accounts your company owns outright. See how channels fit together in our <a href="/blog/omnichannel-paid-ads-stack">omnichannel paid ads and offline conversion guide</a>.</p>
-<h3>3. Offer-specific, mobile-first landing pages</h3>
+</div>
+<div class="kx-pillar-card">
+<span class="kx-pillar-num">Pillar 03 · Conversion</span>
+<h3>Offer-specific, mobile-first landing pages</h3>
 <p>Sending paid clicks to a cluttered homepage wastes budget. Dedicated <a href="/services/web-funnel-development">Web &amp; Funnel Development</a> gives each campaign one clear message, fast mobile loading, and a single obvious next step (call, WhatsApp, or book a consultation). Explore layout and speed details in <a href="/blog/high-speed-booking-funnels">mobile booking funnel optimization</a>.</p>
-<h3>4. Call and form tracking you can trust</h3>
+</div>
+<div class="kx-pillar-card">
+<span class="kx-pillar-num">Pillar 04 · Attribution</span>
+<h3>Call and form tracking you can trust</h3>
 <p>If you cannot link a booked consultation or qualified sale back to the ad group that triggered it, scaling budget becomes guesswork. Clean <a href="/services/analytics-tracking">Analytics &amp; Server-Side Tracking</a> connects forms, phone calls, and CRM outcomes back to Google and Meta while respecting privacy and consent rules. Our <a href="/blog/server-side-tracking-capi">server-side tracking and CAPI guide</a> walks through the technical setup.</p>
-<h3>5. Fast, automated first response</h3>
+</div>
+<div class="kx-pillar-card">
+<span class="kx-pillar-num">Pillar 05 · Speed to Lead</span>
+<h3>Fast, automated first response</h3>
 <p>Enquiries often arrive after office hours. Waiting until the next afternoon gives competitors time to answer first. <a href="/services/ai-automation">AI Automation &amp; WhatsApp Agents</a> send an immediate reply, gather basic qualifying details, share a booking link, and hand the conversation to your team with full context. See the workflow architecture in <a href="/blog/whatsapp-ai-booking-n8n">WhatsApp AI booking automation with n8n</a>.</p>
+</div>
+</div>
+
+<div class="kx-inline-cta">
+<h3>Want to See Where Your Current Funnel Leaks Enquiries?</h3>
+<p>Book a free 15-minute call and we will review your ads, landing pages, call tracking, and follow-up flow — with clear next steps you can act on immediately.</p>
+<a class="btn btn-yellow" href="/contact">Book a free call →</a>
+<p class="kx-cta-micro">Direct review within 24h · UK, USA &amp; UAE · 100% account ownership</p>
+</div>
 
 <h2 id="chapter-2">Lead generation service models compared</h2>
 <p>Most providers sell under one of three commercial structures. Comparing how each handles ownership, quality, and reporting prevents expensive surprises:</p>
-<div class="table-responsive my-4">
-<table class="table table-bordered align-middle">
+<div class="kx-table-wrap">
+<table>
 <thead>
 <tr>
 <th scope="col">Model</th>
@@ -245,24 +490,25 @@ gtag('config', 'G-ZSBLWSRZ6J'); </script>
 
 <h2 id="chapter-3">Why clinics, property teams, and B2B brands lose enquiries</h2>
 <p>Across service businesses we audit, wasted budget rarely comes from a single broken ad. It usually comes from three avoidable leaks:</p>
-<ul>
-<li><strong>Untracked spend:</strong> Ads run for months without connecting phone calls or completed forms back to the campaign that generated them.</li>
-<li><strong>Slow follow-up:</strong> Warm enquiries sit in an inbox overnight or get missed while reception or sales reps are busy.</li>
-<li><strong>Generic destinations:</strong> Every advert sends visitors to the homepage instead of a page focused on the exact service, treatment, or property they clicked for.</li>
-</ul>
+<div class="kx-leak-grid">
+<div class="kx-leak-card"><strong>01 · Untracked spend</strong><p>Ads run for months without connecting phone calls or completed forms back to the campaign that generated them.</p></div>
+<div class="kx-leak-card"><strong>02 · Slow follow-up</strong><p>Warm enquiries sit in an inbox overnight or get missed while reception or sales reps are busy.</p></div>
+<div class="kx-leak-card"><strong>03 · Generic destinations</strong><p>Every advert sends visitors to the homepage instead of a page focused on the exact service, treatment, or property they clicked for.</p></div>
+</div>
 <p>Fixing these three leaks often improves enquiry volume and quality before you even increase media spend.</p>
 
 <h2 id="chapter-4">Industry examples and connected playbooks</h2>
-<p>Effective lead generation adapts to how buyers actually enquire in each vertical:</p>
-<ul>
-<li><strong>UK dental practices:</strong> Dedicated treatment pages, Google and Meta campaigns, call and form tracking, and rapid after-hours replies. Read our <a href="/dental-clinic-lead-generation">Lead Generation for UK Dental Clinics</a> playbook.</li>
-<li><strong>Dubai dental clinics:</strong> Procedure-level SEO, local Maps visibility, Dentist schema, and clean analytics in our <a href="/uae/dental-clinic-seo-dubai">Dental Clinic SEO Dubai</a> guide.</li>
-<li><strong>Real estate brokerages:</strong> Paid campaigns paired with fast WhatsApp qualification and viewing scheduling in <a href="/industries/real-estate-whatsapp-lead-generation">Real Estate WhatsApp Lead Generation</a>.</li>
-<li><strong>Schools and admissions teams:</strong> High-intent search, mobile enquiry funnels, and timely parent follow-up in <a href="/industries/education-admissions-marketing">Education Admissions Marketing</a>.</li>
-</ul>
+<p>Effective lead generation adapts to how buyers actually enquire in each vertical. Explore our industry-specific setups:</p>
+<div class="kx-playbook-grid">
+<a class="kx-playbook-card" href="/dental-clinic-lead-generation"><strong>UK Dental Clinics</strong><span>Dedicated treatment pages, Google &amp; Meta ads, call tracking, and fast after-hours replies.</span><em>View playbook →</em></a>
+<a class="kx-playbook-card" href="/uae/dental-clinic-seo-dubai"><strong>Dubai Dental Clinics</strong><span>Procedure-level SEO, local Maps visibility, Dentist schema, and clean analytics.</span><em>View playbook →</em></a>
+<a class="kx-playbook-card" href="/industries/real-estate-whatsapp-lead-generation"><strong>Real Estate Brokerages</strong><span>Paid campaigns paired with fast WhatsApp qualification and viewing scheduling.</span><em>View playbook →</em></a>
+<a class="kx-playbook-card" href="/industries/education-admissions-marketing"><strong>Education &amp; Admissions</strong><span>High-intent search, mobile enquiry funnels, and timely parent follow-up.</span><em>View playbook →</em></a>
+</div>
 
 <h2 id="chapter-5">Checklist before hiring a lead generation partner</h2>
 <p>Use these five questions to evaluate any agency or consultant before signing:</p>
+<div class="kx-checklist-box">
 <ol>
 <li><strong>Will we own the ad accounts, landing pages, and tracking data?</strong> Anything less creates lock-in if you ever part ways.</li>
 <li><strong>How do you track real enquiries beyond clicks?</strong> Look for call tracking, form attribution, and server-side conversion feedback — not just impressions or CTR.</li>
@@ -270,25 +516,23 @@ gtag('config', 'G-ZSBLWSRZ6J'); </script>
 <li><strong>How do you handle data privacy and consent?</strong> Confirm UK GDPR, Consent Mode v2, or local privacy alignment before collecting personal details.</li>
 <li><strong>Do you promise guaranteed lead counts?</strong> Be cautious of guarantees. Honest partners focus on clear assumptions, weekly reporting, and continuous improvement based on real data.</li>
 </ol>
+</div>
 
 <h2 id="faqs">Frequently asked questions</h2>
-<h3>What is included in lead generation services?</h3>
-<p>Effective lead generation services connect five parts: search visibility (SEO, AEO, and GEO), targeted paid ads, fast mobile-friendly landing pages, call and form tracking, and automated first-response follow-up that hands enquiries to your team.</p>
+<div class="kx-faq-list">
+<div class="kx-faq-card"><h3>What is included in lead generation services?</h3><p>Effective lead generation services connect five parts: search visibility (SEO, AEO, and GEO), targeted paid ads, fast mobile-friendly landing pages, call and form tracking, and automated first-response follow-up that hands enquiries to your team.</p></div>
+<div class="kx-faq-card"><h3>How long does it take to see results from lead generation services?</h3><p>Paid search and paid social campaigns can begin generating enquiries shortly after launch once tracking and landing pages are tested. Organic SEO, local maps, and AI search visibility compound over months as technical health and authority grow.</p></div>
+<div class="kx-faq-card"><h3>Should we choose pay-per-lead, pay-per-appointment, or a monthly system?</h3><p>Pay-per-lead often trades quality for volume and rarely lets you own the ad accounts or data. A dedicated system where your business owns the ad accounts, landing pages, and tracking data gives you full visibility and control over lead quality.</p></div>
+<div class="kx-faq-card"><h3>Do we need to rebuild our whole website to start generating leads?</h3><p>No. In most cases you can add focused, mobile-first landing pages alongside your existing site so paid traffic goes straight to a clear offer without disturbing older URLs.</p></div>
+<div class="kx-faq-card"><h3>How do you prevent wasted ad spend on low-quality leads?</h3><p>Send ads to offer-specific landing pages rather than a general homepage, connect forms and phone calls to your campaigns with server-side tracking, qualify enquiries quickly, and feed real booking outcomes back into your ad platforms.</p></div>
+</div>
 
-<h3>How long does it take to see results from lead generation services?</h3>
-<p>Paid search and paid social campaigns can begin generating enquiries shortly after launch once tracking and landing pages are tested. Organic SEO, local maps, and AI search visibility compound over months as technical health and authority grow.</p>
-
-<h3>Should we choose pay-per-lead, pay-per-appointment, or a monthly system?</h3>
-<p>Pay-per-lead often trades quality for volume and rarely lets you own the ad accounts or data. A dedicated system where your business owns the ad accounts, landing pages, and tracking data gives you full visibility and control over lead quality.</p>
-
-<h3>Do we need to rebuild our whole website to start generating leads?</h3>
-<p>No. In most cases you can add focused, mobile-first landing pages alongside your existing site so paid traffic goes straight to a clear offer without disturbing older URLs.</p>
-
-<h3>How do you prevent wasted ad spend on low-quality leads?</h3>
-<p>Send ads to offer-specific landing pages rather than a general homepage, connect forms and phone calls to your campaigns with server-side tracking, qualify enquiries quickly, and feed real booking outcomes back into your ad platforms.</p>
-
-<h2>Next steps</h2>
-<p>Want to see where your current ads, landing pages, tracking, or follow-up are leaking enquiries? <a href="/contact">Book a free 15-minute call</a> and we will review your setup with clear, practical priorities.</p>
+<div class="kx-bottom-cta">
+<h3>Ready to Build a Lead Generation System You Actually Own?</h3>
+<p>Book a free 15-minute call and we will review your current ads, landing pages, tracking, and follow-up flow with clear priorities.</p>
+<a class="btn btn-yellow" href="/contact">Book a free call →</a>
+<p class="kx-cta-micro">Reviewed within 24h · UK, USA &amp; UAE · No lock-in, full ownership</p>
+</div>
 </div>
 <div class="d-flex mt-5"><a class="btn btn-secondary" href="/blog/"><span class="btn-circle bg-yellow"></span><span class="btn-label">Back to Posts</span></a></div>
 </div>
